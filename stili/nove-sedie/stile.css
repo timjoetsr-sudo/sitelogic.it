@@ -186,6 +186,8 @@ html:not(.viva-js) form { display: none; }
   .prenota { align-items: start; }
   .detto { font-size: 26px; }
 }
+/* sul telefono la sala è larga quanto lo schermo: l'area da toccare di una sedia usciva di un punto */
+@media (max-width: 560px) { .sala { overflow-x: clip; } }
 @media (hover: none) and (max-width: 759px) { .guida { --alta: 64px; margin: -52px 0 0 -13px; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
