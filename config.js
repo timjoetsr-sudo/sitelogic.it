@@ -4,7 +4,7 @@
 export const CONFIG = Object.freeze({
   studio: Object.freeze({
     nome: 'SiteLogic',
-    email: 'DA-INSERIRE@sitelogic.invalid',     // es. 'ciao@sitelogic.it'
+    email: 'info@sitelogic.it',
     whatsapp: 'DA-INSERIRE',                     // solo cifre con prefisso, es. '393331234567'
     telefono: 'DA-INSERIRE',                     // come va mostrato, es. '333 123 4567'
     partitaIva: 'DA-INSERIRE',

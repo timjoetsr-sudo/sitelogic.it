@@ -37,7 +37,16 @@ function configurazione() {
   const risposta = document.querySelector('[data-domanda=prezzo] p');
   if (risposta && !manca(prezzo)) risposta.textContent = prezzo;
   const veri = [['E-mail', studio.email], ['Telefono', studio.telefono], ['Partita IVA', studio.partitaIva], ['Sede', studio.sede]].filter(([, v]) => !manca(v));
-  if (veri.length && $('p-recapiti')) $('p-recapiti').textContent = veri.map(([n, v]) => `${n}: ${v}`).join(', ');
+  // Nel piede si legge quello che c'è; di quello che manca si dichiara solo la partita IVA.
+  if (veri.length && $('p-recapiti')) {
+    const voci = veri.map(([n, v]) => {
+      if (n !== 'E-mail') return [`${n}: ${v}. `];
+      const a = document.createElement('a'); a.href = `mailto:${v}`; a.textContent = v;
+      return [`${n}: `, a, '. '];
+    });
+    if (manca(studio.partitaIva)) voci.push(['Partita IVA: da inserire.']);
+    $('p-recapiti').replaceChildren(...voci.flat());
+  } else if ($('p-recapiti')) $('p-recapiti').textContent = 'E-mail, telefono e partita IVA: da inserire.';
   if (manca(studio.email) && manca(studio.whatsapp) && $('m-onesta')) {
     $('m-onesta').textContent += ' I recapiti di SiteLogic non sono ancora inseriti in questa pagina: per ora il messaggio si può solo copiare.';
   }
@@ -174,8 +183,10 @@ function modulo() {
     const { studio } = CONFIG, t = encodeURIComponent(area.value);
     wa.hidden = manca(studio.whatsapp);
     posta.hidden = manca(studio.email);
-    // con un numero vero, WhatsApp diventa il comando principale e «Copia» il ripiego
-    if (!wa.hidden) { wa.href = `https://wa.me/${studio.whatsapp}?text=${t}`; wa.className = 'tasto'; copiaTasto.className = 'tasto cavo'; }
+    // il comando principale è WhatsApp se c'è il numero, altrimenti l'e-mail; «Copia» diventa il ripiego
+    const primo = !wa.hidden ? wa : !posta.hidden ? posta : null;
+    if (primo) { primo.className = 'tasto'; copiaTasto.className = 'tasto cavo'; }
+    if (!wa.hidden) wa.href = `https://wa.me/${studio.whatsapp}?text=${t}`;
     if (!posta.hidden) posta.href = `mailto:${studio.email}?subject=${encodeURIComponent('Un sito per il mio locale')}&body=${t}`;
   };
 

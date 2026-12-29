@@ -313,6 +313,9 @@ html:not(.js) .comanda .tasto{display:none}
 .quando input:checked+span{color:var(--ink);border-color:var(--luce)}
 .quando input:focus-visible+span{outline:2px solid var(--fuoco);outline-offset:3px}
 .invii{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center}
+.invii a.tasto{order:-1}
+/* l'indirizzo e-mail nel piede e nella privacy: si tocca bene senza allargare la riga */
+#p-recapiti a,#contatto-privacy a,.modulo noscript a{color:var(--ink);text-underline-offset:.3em;display:inline-block;padding-block:12px;margin-block:-12px}
 .esito:empty{display:none}
 .esito{color:var(--luce)}
 .esito.errore{color:var(--errore)}
