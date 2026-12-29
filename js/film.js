@@ -5,7 +5,7 @@
   const tela = sez.querySelector('canvas'), g = tela.getContext('2d', { alpha: true }), a1 = sez.querySelector('.atto-1'), a2 = sez.querySelector('.atto-2'), casa = sez.querySelector('.vivo');
   const fermo = matchMedia('(prefers-reduced-motion: reduce)'), alto = matchMedia('(max-aspect-ratio: 9/10), (max-width: 760px) and (max-aspect-ratio: 1/1)');
   const FORME = { largo: { n: 127, w: 1600, h: 900 }, alto: { n: 79, w: 780, h: 1560 } };
-  let forma = alto.matches ? 'alto' : 'largo', F = FORME[forma], p = 0, meta = 0, giro = 0, finestra = null, arrivo = false, disegnato = '', prima = 0, inVista = true;
+  let forma = alto.matches ? 'alto' : 'largo', F = FORME[forma], p = 0, meta = 0, giro = 0, finestra = null, arrivo = false, disegnato = '', prima = 0, inVista = true, tDisegnato = 0;
   const luceOra = () => window.luce ? luce.m : 1;
 
   // ogni tema ha le sue pellicole e i suoi arrivi (nero nella radice, calce nella sottocartella); in memoria restano solo quelle del tema attivo
@@ -36,7 +36,7 @@
       this.incorso.delete(i);
     }
     prendi (x) { const c = Math.round(x); for (const d of [0, 1, 2, -1, 3, 4, 5, -2, 6, 7]) { const i = c + d * (meta >= p ? 1 : -1); if (i >= 0 && i < this.n) this.apri(i); } let b = -1, q = 1e9; for (const i of this.pronti.keys()) { const d = Math.abs(i - x); if (d < q) { q = d; b = i; } } if (b < 0 || q > 3) { const v = this.vicino(c); if (v >= 0) this.apri(v); } return b; }
-    scegli (x) { const i = Math.round(x), v = this.prendi(x); return { foto: this.pronti.get(i) || this.pronti.get(v), giusta: this.pronti.has(i) }; }      // un fotogramma solo: due sfumati insieme farebbero un fantasma
+    scegli (x) { const i = Math.round(x), v = this.prendi(x), giusta = this.pronti.has(i), q = giusta ? i : v; return { foto: this.pronti.get(q), i: q, giusta }; }      // un fotogramma solo: due sfumati insieme farebbero un fantasma
   }
   const casse = {}, pellicola = (m, t = temaOra()) => casse[t + m + forma] = casse[t + m + forma] || new Pellicola(m, forma, t);
   const liscia = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -53,11 +53,13 @@
     const primo = Math.round(x) === 0;      // finché si è al primo fotogramma resta la foto ad alta definizione
     if (!primo && !fermo.matches && chiave !== disegnato) {
       const buio = m < .999 ? (pellicola('s').avvia(), pellicola('s').scegli(x)) : null, acceso = m > .001 ? (pellicola('a').avvia(), pellicola('a').scegli(x)) : null;
-      if ((!buio || buio.foto) && (!acceso || acceso.foto)) { g.globalAlpha = 1; g.clearRect(0, 0, tela.width, tela.height); if (buio) g.drawImage(buio.foto, 0, 0, tela.width, tela.height); if (acceso) { g.globalAlpha = buio ? m : 1; g.drawImage(acceso.foto, 0, 0, tela.width, tela.height); } sez.classList.add('gira'); }      // finché manca un fotogramma resta quello di prima
+      if ((!buio || buio.foto) && (!acceso || acceso.foto)) { g.globalAlpha = 1; g.clearRect(0, 0, tela.width, tela.height); if (buio) g.drawImage(buio.foto, 0, 0, tela.width, tela.height); if (acceso) { g.globalAlpha = buio ? m : 1; g.drawImage(acceso.foto, 0, 0, tela.width, tela.height); } sez.classList.add('gira'); tDisegnato = ((m > .5 ? acceso || buio : buio || acceso).i) / (F.n - 1); }      // finché manca un fotogramma resta quello di prima
       disegnato = (!buio || buio.giusta) && (!acceso || acceso.giusta) ? chiave : '';
     } else if (primo) { sez.classList.remove('gira'); disegnato = ''; }
-    if (p > .2 && !arrivo) { arrivo = true; for (const q of ['s', 'a']) { const i = new Image(); i.alt = ''; i.className = 'arrivo ' + q; i.src = `img/${dentro(temaOra())}arrivo_${q}_${forma}.webp`; casa.before(i); i.decode().then(() => i.classList.add('ok')).catch(() => { i.remove(); sez.classList.add('senza-arrivo'); }); } }
+    if (p > .2 && !arrivo) { arrivo = true; for (const q of ['s', 'a']) { const i = new Image(); i.alt = ''; i.className = 'arrivo ' + q; i.src = `img/${dentro(temaOra())}arrivo_${q}_${forma}.webp`; casa.before(i); i.decode().then(() => { i.classList.add('ok'); chiedi(); }).catch(() => { i.remove(); sez.classList.add('senza-arrivo'); }); } }
     sez.classList.toggle('fine', p >= .862);
+    // lo schermo dell'apertura si posa sull'immagine che si vede davvero, non sullo scorrimento: così non si stacca dal telefono
+    window.apertura?.posa(p >= .862 && sez.querySelector('.arrivo.ok') ? 1 : sez.classList.contains('gira') ? tDisegnato : 0);
     // il primo atto resta finché il telefono non gli arriva accanto, il secondo entra appena l'altro è uscito: mai insieme, niente vuoto
     const s1 = 1 - liscia(.3, .43, p), s2 = liscia(.43, .55, p);
     a1.style.setProperty('--a1', s1); a1.style.setProperty('--y1', `${(alto.matches ? 40 : -40) * (1 - s1)}px`); a2.style.setProperty('--a2', s2); atto(a1, s1); atto(a2, s2);

@@ -43,12 +43,19 @@
   <div class="scena">
     <div class="quadro">
       <picture class="s t-nero"><source media="(max-aspect-ratio:9/10),(max-width:760px) and (max-aspect-ratio:1/1)" srcset="img/apertura_s_alto.webp" width="1560" height="3120"><img loading="lazy" src="img/apertura_s_largo_1600.webp" srcset="img/apertura_s_largo_1600.webp 1600w, img/apertura_s_largo_2880.webp 2880w, img/apertura_s_largo.webp 3840w" sizes="max(115vw,178vh)" width="3840" height="2160" alt="" fetchpriority="low"></picture><picture class="s t-calce"><source media="(max-aspect-ratio:9/10),(max-width:760px) and (max-aspect-ratio:1/1)" srcset="img/calce/apertura_s_alto.webp" width="1560" height="3120"><img loading="lazy" src="img/calce/apertura_s_largo_1600.webp" srcset="img/calce/apertura_s_largo_1600.webp 1600w, img/calce/apertura_s_largo_2880.webp 2880w, img/calce/apertura_s_largo.webp 3840w" sizes="max(115vw,178vh)" width="3840" height="2160" alt=""></picture>
-      <picture class="a t-nero"><source media="(max-aspect-ratio:9/10),(max-width:760px) and (max-aspect-ratio:1/1)" srcset="img/apertura_a_alto.webp" width="1560" height="3120"><img loading="lazy" src="img/apertura_a_largo_1600.webp" srcset="img/apertura_a_largo_1600.webp 1600w, img/apertura_a_largo_2880.webp 2880w, img/apertura_a_largo.webp 3840w" sizes="max(115vw,178vh)" width="3840" height="2160" alt="Insegna al neon SiteLogic accesa. Davanti, un telefono con il sito del ristorante Nove Sedie." fetchpriority="high"></picture><picture class="a t-calce"><source media="(max-aspect-ratio:9/10),(max-width:760px) and (max-aspect-ratio:1/1)" srcset="img/calce/apertura_a_alto.webp" width="1560" height="3120"><img loading="lazy" src="img/calce/apertura_a_largo_1600.webp" srcset="img/calce/apertura_a_largo_1600.webp 1600w, img/calce/apertura_a_largo_2880.webp 2880w, img/calce/apertura_a_largo.webp 3840w" sizes="max(115vw,178vh)" width="3840" height="2160" alt="Insegna al neon SiteLogic accesa. Davanti, un telefono con il sito del ristorante Nove Sedie."></picture>
+      <picture class="a t-nero"><source media="(max-aspect-ratio:9/10),(max-width:760px) and (max-aspect-ratio:1/1)" srcset="img/apertura_a_alto.webp" width="1560" height="3120"><img loading="lazy" src="img/apertura_a_largo_1600.webp" srcset="img/apertura_a_largo_1600.webp 1600w, img/apertura_a_largo_2880.webp 2880w, img/apertura_a_largo.webp 3840w" sizes="max(115vw,178vh)" width="3840" height="2160" alt="Insegna al neon SiteLogic accesa. Davanti, un telefono che mostra a turno sei siti disegnati da noi." fetchpriority="high"></picture><picture class="a t-calce"><source media="(max-aspect-ratio:9/10),(max-width:760px) and (max-aspect-ratio:1/1)" srcset="img/calce/apertura_a_alto.webp" width="1560" height="3120"><img loading="lazy" src="img/calce/apertura_a_largo_1600.webp" srcset="img/calce/apertura_a_largo_1600.webp 1600w, img/calce/apertura_a_largo_2880.webp 2880w, img/calce/apertura_a_largo.webp 3840w" sizes="max(115vw,178vh)" width="3840" height="2160" alt="Insegna al neon SiteLogic accesa. Davanti, un telefono che mostra a turno sei siti disegnati da noi."></picture>
       <canvas width="1600" height="900" aria-hidden="true"></canvas>
       <div class="vivo"><div class="prima"></div><button class="prova" type="button"><span>Tocca per provare</span></button></div>
     </div>
+    <script src="js/apertura.js"></script>
     <div class="atto atto-1 pagina">
       <h1><span class="r1">Prima ti cercano.</span> <span class="r2">Dopo ti scelgono.</span></h1>
+      <div class="vetrina">
+        <p class="quale"><b>Nove Sedie</b><span class="genere">Ristorante, inventato da noi</span></p>
+        <div class="comando" role="group" aria-label="Siti mostrati sul telefono"><div class="passi-siti"><button type="button" aria-label="Nove Sedie" aria-current="true"><i></i></button><button type="button" aria-label="Bagno Tre Ore Dopo"><i></i></button><button type="button" aria-label="Occhio che Scotta"><i></i></button><button type="button" aria-label="Ultima Rampa"><i></i></button><button type="button" aria-label="Un Dito di Rosso"><i></i></button><button type="button" aria-label="Cugina Iole"><i></i></button></div><button class="gioca" type="button" aria-label="Metti in pausa la rotazione"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ferma" d="M5 3.5v9M11 3.5v9"/><path class="vai" d="M5 3l8 5-8 5z"/></svg></button></div>
+        <p class="solo-voce" role="status"></p>
+      </div>
+      <script>window.apertura&&apertura.vetrina()</script>
       <div class="lato">
         <p class="guida">Facciamo siti per ristoranti, pizzerie, bar e stabilimenti. Alle aziende, software su misura.</p>
         <div class="azioni"><a class="tasto" href="#contatto">Parliamone</a><a class="rigo" href="#tavola">Prova i nostri siti</a></div>
@@ -231,7 +238,7 @@
     <div class="righe">
       <p class="motto">Siti per chi ha un locale. Software per chi ha un'azienda.</p>
       <p id="p-recapiti">E-mail, telefono e partita IVA: da inserire.</p>
-      <p class="piccolo">I locali negli stili non esistono: nomi, testi, piatti, prezzi e immagini sono di prova. Gli stili non sono clienti né lavori consegnati. Questa pagina non usa cookie. Ricorda solo il tema che scegli, sul tuo dispositivo.</p>
+      <p class="piccolo">I locali negli stili non esistono: nomi, testi, piatti, prezzi e immagini sono di prova. Gli stili non sono clienti né lavori consegnati. Questa pagina non usa cookie. Ricorda solo il tema che scegli e l'ultimo sito mostrato in apertura, sul tuo dispositivo.</p>
       <nav aria-label="Altre pagine"><a href="privacy.html">Privacy</a><a href="#contenuto">Torna su</a></nav>
     </div>
   </div>

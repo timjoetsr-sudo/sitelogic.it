@@ -27,7 +27,7 @@
     document.head.prepend(Object.assign(document.createElement('style'), { textContent: BASE }));
     const radio = [...document.querySelectorAll('fieldset.sei input[name=sito]')];
     const nomeDi = s => radio.find(r => r.value === s)?.parentElement.textContent.trim() || s;
-    let slug = radio.find(r => r.checked)?.value || 'nove-sedie', pronta = false, attiva = false;
+    let slug = window.apertura?.stile || radio.find(r => r.checked)?.value || 'nove-sedie', pronta = false, attiva = false;
     const prova = casa.querySelector('.prova'), sopra = casa.querySelector('.prima') || casa.insertBefore(Object.assign(document.createElement('div'), { className: 'prima' }), casa.firstChild);
     const siti = () => [...casa.querySelectorAll(':scope>iframe')];
     const scelto = () => casa.querySelector(':scope>iframe.su');

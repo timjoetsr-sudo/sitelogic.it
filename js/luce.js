@@ -2,13 +2,15 @@
 (() => {
   const R = document.documentElement, fermo = matchMedia('(prefers-reduced-motion: reduce)');
   const tieni = q => Math.min(1, Math.max(0, +q || 0));
-  let m = fermo.matches ? 1 : 0, meta = 1, V = 0, giro = 0, prima = 0, attesa = !fermo.matches, scossa = 0, toccato = false;
+  let m = fermo.matches ? 1 : 0, meta = 1, V = 0, giro = 0, prima = 0, attesa = !fermo.matches, scossa = 0, ultimo = false, toccato = false;
   const F = document.querySelector('.interruttore'), levetta = F?.querySelector('.levetta'), corsa = F?.querySelector('.corsa');
 
-  window.luce = { get m () { return m; }, get meta () { return meta; }, imposta, vai };
+  window.luce = { get m () { return m; }, get meta () { return meta; }, get accende () { return attesa || !!scossa; }, imposta, vai };
+  // quanto si è scoperto il «dopo» sul telefono. Segue m, tranne nell'accensione: il neon sfarfalla, la tendina parte solo all'ultimo colpo e va una volta sola
+  const tendina = () => attesa ? 0 : scossa ? (ultimo ? tieni(m * 2 - 1) : 0) : m;
 
   function veste () {
-    R.style.setProperty('--m', m.toFixed(4)); R.classList.toggle('spento', m < .5);
+    R.style.setProperty('--m', m.toFixed(4)); R.style.setProperty('--s', tendina().toFixed(4)); R.classList.toggle('spento', m < .5);
     if (F) {
       F.setAttribute('aria-valuenow', Math.round(meta * 100)); F.setAttribute('aria-valuetext', nome(meta));
       // durante l'accensione la levetta resta su Dopo: il tremolio è dell'insegna, non del comando
@@ -38,7 +40,7 @@
     const batti = ora => {
       const t = Math.max(0, ora - t0); let i = 1; while (i < colpi.length - 1 && colpi[i][0] < t) i++;
       const [a, x] = colpi[i - 1], [b, y] = colpi[i], k = Math.min(1, Math.max(0, (t - a) / (b - a)));
-      m = x + (y - x) * k * k * (3 - 2 * k); scossa = t < 1200 ? requestAnimationFrame(batti) : 0; if (!scossa) { m = 1; fattiNotare(); } veste();
+      ultimo = t > colpi[colpi.length - 2][0]; m = x + (y - x) * k * k * (3 - 2 * k); scossa = t < 1200 ? requestAnimationFrame(batti) : 0; if (!scossa) { m = 1; fattiNotare(); } veste();
     };
     scossa = requestAnimationFrame(batti);
   }

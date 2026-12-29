@@ -97,19 +97,47 @@ html:not(.js) .testa>.pagina{grid-template-columns:auto 1fr}
 /* js/vivo.js ci mette i due schermi (e li dissolve, li rende toccabili, aggiunge il tasto): posizione e scala stanno qui */
 .vivo{overflow:hidden;border-radius:12.82% / 5.92%;isolation:isolate}
 .vivo>iframe,.vivo>.prima>iframe{position:absolute;left:0;top:0;width:390px;height:844px;max-width:none;max-height:none;border:0;transform:scale(var(--scala,1));transform-origin:0 0;color-scheme:normal}
-.vivo>.prima{position:absolute;inset:0;z-index:1;opacity:calc(1 - var(--m));pointer-events:none}
+.vivo>.prima{position:absolute;inset:0;z-index:1;clip-path:inset(0 0 0 calc(var(--s,var(--m))*100%));pointer-events:none}
+/* lo schermo dell'apertura, posato in prospettiva da js/apertura.js sopra quello della foto. Prima e Dopo non si dissolvono: una tendina netta (--s) */
+.schermo{position:absolute;left:0;top:0;z-index:3;width:390px;height:844px;overflow:hidden;border-radius:50px;background:#000;transform-origin:0 0;touch-action:pan-y;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.schermo.fermo{cursor:auto;touch-action:auto}
+.schermo img{position:absolute;inset:0;width:390px;height:844px;max-width:none}
+.schermo>.dopo{position:absolute;inset:0;background:#000;clip-path:inset(0 calc((1 - var(--s,var(--m)))*100%) 0 0)}
+/* il filo di luce sul bordo della tendina, solo a metà corsa */
+.schermo::after,.vivo::after{content:"";position:absolute;top:0;bottom:0;left:calc(var(--s,var(--m))*100% - 1px);width:2px;background:#fff6e8;box-shadow:0 0 14px 3px rgb(255 226 190/.7);opacity:calc(var(--s,var(--m))*(1 - var(--s,var(--m)))*4);pointer-events:none}
+.vivo::after{z-index:1}
+.vivo{z-index:4}
 
-.atto{position:absolute;left:0;right:0;pointer-events:none}
+.atto{position:absolute;z-index:5;left:0;right:0;pointer-events:none}
 .atto>*{pointer-events:auto}
-.atto-1{bottom:clamp(32px,7.5vh,88px);display:flex;justify-content:space-between;align-items:flex-end;gap:32px;opacity:var(--a1,1);translate:0 var(--y1,0)}
-.atto-1 h1{flex:none;max-width:48%}
+.atto-1{bottom:clamp(32px,7.5vh,88px);display:grid;grid-template:"vetrina lato" 1fr "titolo lato" auto/minmax(0,48%) min(27%,23em);justify-content:space-between;align-items:end;gap:clamp(14px,3.2vh,34px) 32px;opacity:var(--a1,1);translate:0 var(--y1,0)}
+.atto-1 h1{grid-area:titolo;justify-self:start}
 .atto-1 h1 span{display:block}
 /* a insegna spenta la seconda riga resta in penombra (testo grande: contrasto oltre 3:1) */
 .atto-1 .r2{color:color-mix(in srgb,var(--ink) calc(47% + var(--m)*53%),var(--fondo))}
-.atto-1 .lato{width:min(27%,23em);display:grid;gap:22px}
+.atto-1 .lato{grid-area:lato;display:grid;gap:22px}
 .atto-2{top:50%;translate:0 -50%;opacity:var(--a2,0)}
 .js .atto-2[aria-hidden=true]{visibility:hidden}
 .atto-2 .testo{width:min(43%,35em);display:grid;gap:22px}
+/* quale sito c'è sul telefono, e il comando della rotazione */
+.vetrina{grid-area:vetrina;justify-self:start;width:min(100%,300px,50vw - var(--lato) - .08*min(177.78svh,114.8vw) - 14px);display:grid;gap:4px;transition:opacity .3s}
+.vetrina.spenta{opacity:.5}
+.quale{display:grid;gap:2px}
+.quale b{font-size:clamp(19px,1.5vw,25px);font-weight:500;letter-spacing:-.016em;line-height:1.2}
+.quale .genere{font-size:14px;line-height:1.35;color:var(--ink2)}
+.comando{display:flex;align-items:center;gap:8px}
+.passi-siti{display:flex;flex:1;max-width:300px}
+.passi-siti button{position:relative;flex:1;min-width:24px;height:44px;padding:0;border:0;background:none;cursor:pointer}
+.passi-siti button::before,.passi-siti i{content:"";position:absolute;left:2px;right:2px;top:21px;height:3px;border-radius:3px}
+.passi-siti button::before{background:color-mix(in srgb,var(--ink) 26%,var(--fondo))}
+.passi-siti button:hover::before{background:color-mix(in srgb,var(--ink) 48%,var(--fondo))}
+.passi-siti i{background:var(--ink);transform:scaleX(0);transform-origin:0 50%}
+.passi-siti [aria-current] i{transform:none}
+.gioca{display:grid;place-items:center;flex:none;width:44px;height:44px;margin-right:-14px;padding:0;border:0;background:none;color:var(--ink2);cursor:pointer}
+.gioca:hover{color:var(--ink)}
+.gioca svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.gioca .vai,.in-pausa .gioca .ferma{display:none}
+.in-pausa .gioca .vai{display:inline;fill:currentColor;stroke-width:1}
 .sei{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
 .sei label{position:relative;cursor:pointer}
 .sei input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
@@ -317,7 +345,7 @@ html:not(.js) .film{height:auto}
 html:not(.js) .film .scena{position:static;height:auto;overflow:visible;padding-top:var(--testa)}
 html:not(.js) .quadro{position:relative;left:0;top:0;width:100%;transform:none}
 html:not(.js) .atto{position:static;translate:none;opacity:1;margin-top:48px}
-html:not(.js) .quadro>canvas,html:not(.js) .vivo,html:not(.js) .sei,html:not(.js) .atto-2 .riga,html:not(.js) .atto-2 .azioni,html:not(.js) .atto-2 .guida{display:none}
+html:not(.js) .quadro>canvas,html:not(.js) .vivo,html:not(.js) .schermo,html:not(.js) .vetrina,html:not(.js) .sei,html:not(.js) .atto-2 .riga,html:not(.js) .atto-2 .azioni,html:not(.js) .atto-2 .guida{display:none}
 
 /* ---------------------------------------------------------------- schermi medi e piccoli */
 @media (max-width:1100px) and (min-aspect-ratio:1/1){
@@ -373,13 +401,21 @@ html:not(.js) .quadro>canvas,html:not(.js) .vivo,html:not(.js) .sei,html:not(.js
 @media (max-aspect-ratio:9/10),(max-width:760px) and (max-aspect-ratio:1/1){
   :root{--testa:60px}
   .parola{aspect-ratio:1170/690;width:min(104vw,calc((100svh - var(--testa) - 320px)*1.696))}
-  .film{height:270vh;--testo:228px;--avanzo:max(0px,(100svh - var(--testa) - var(--testo) - 144vw)/2)}      /* finestra stretta e altissima: ciò che avanza si divide sopra e sotto, così il titolo resta vicino al telefono */
+  .film{height:270vh;--testo:288px;--avanzo:max(0px,(100svh - var(--testa) - var(--testo) - 144vw)/2)}      /* finestra stretta e altissima: ciò che avanza si divide sopra e sotto, così il titolo resta vicino al telefono */
   .quadro{--l:min(100vw,(100svh - var(--testa) - var(--testo))/1.44);--su:calc(var(--testa) - .12*var(--l) + var(--avanzo));aspect-ratio:1/2;top:var(--su);transform:translateX(-50%)}
   @supports (width:round(up,1px,1px)){.quadro{--q:round(up,var(--l),2px);width:var(--q);left:round(down,50% - var(--q)/2,1px);top:round(down,var(--su),1px);transform:none}}
   .vivo{left:calc(50% - 60.995%/2);top:calc(58% - 66%/2);width:60.995%;height:66%}
-  .atto-1{bottom:calc(max(18px,env(safe-area-inset-bottom)) + var(--avanzo));flex-direction:column;align-items:stretch;gap:14px}
-  .atto-1 h1{max-width:none;font-size:clamp(33px,9.6vw,68px)}
-  .atto-1 .lato{width:auto;gap:12px}
+  .atto-1{bottom:calc(max(18px,env(safe-area-inset-bottom)) + var(--avanzo));display:flex;flex-direction:column;align-items:stretch;gap:14px}
+  .atto-1 h1{font-size:clamp(33px,9.6vw,68px)}
+  .atto-1 .lato{display:contents}
+  .vetrina{order:-1;width:auto;justify-self:stretch;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:8px;margin:0 0 -2px;min-height:48px}
+  .quale{gap:0;align-content:center}
+  .quale b{font-size:16px}
+  .quale .genere{font-size:12px;line-height:1.25}
+  .comando{gap:0}
+  .passi-siti{flex:none}
+  .passi-siti button{flex:none;width:24px}
+  .gioca{width:36px;margin-right:-10px}
   .atto-1 .guida{font-size:16px;line-height:1.42}
   .atto-2{top:auto;bottom:calc(max(10px,env(safe-area-inset-bottom)) + var(--avanzo));translate:none}
   .atto-2 .testo{width:auto;gap:6px}
@@ -401,24 +437,34 @@ html:not(.js) .quadro>canvas,html:not(.js) .vivo,html:not(.js) .sei,html:not(.js
 }
 /* finestre in piedi larghe (tablet): il titolo cresce, e il suo posto con lui, così il telefono non lo copre */
 @media (min-width:600px) and (max-aspect-ratio:9/10),(min-width:600px) and (max-width:760px) and (max-aspect-ratio:1/1){
-  .film{--testo:calc(2.04*clamp(33px,9.6vw,68px) + 132px)}
+  .film{--testo:calc(2.04*clamp(33px,9.6vw,68px) + 196px)}
+  .quale b{font-size:21px}
+  .quale .genere{font-size:14px}
+  .passi-siti button{width:36px}
+  .gioca{width:44px;margin-right:-14px}
 }
 @media (max-width:360px){
-  .film{--testo:250px}
+  .film{--testo:296px}
+  .quale b{font-size:14.5px}
+  .quale .genere{font-size:11.5px}
   .atto-1 .guida{font-size:15px}
   .atto-1 .tasto{padding:0 18px}
   .atto-1 .azioni{gap:8px 16px}
   .sei span{font-size:14px}
 }
-@media (max-height:640px) and (max-aspect-ratio:9/10){.film{--testo:190px}.atto-1 .guida{display:none}}
+@media (max-height:700px) and (max-aspect-ratio:9/10){.film{--testo:236px}.atto-1 .guida{display:none}}
 /* telefoni in orizzontale: la testata scorre via con la pagina e nel film resta l'essenziale */
 @media (max-height:520px) and (min-aspect-ratio:1/1){
   .testa{position:absolute}
   .quadro{--l:min(166svh,100vw)}
-  .atto-1{bottom:20px}
-  .atto-1 h1{font-size:34px;max-width:45%}
+  .atto-1{bottom:20px;grid-template-columns:minmax(0,45%) max-content;row-gap:10px}
+  .atto-1 h1{font-size:min(34px,4.6vw)}      /* sotto i 740 px di larghezza il titolo resta su due righe, e il comando sotto l'insegna */
   .atto-1 .guida{display:none}
-  .atto-1 .lato{width:auto;justify-items:end}
+  .atto-1 .lato{justify-items:end}
+  .vetrina{width:min(100%,240px,50vw - var(--lato) - .08*min(166svh,100vw) - 14px);gap:0}
+  .quale{gap:0}
+  .quale b{font-size:17px}
+  .quale .genere{font-size:12px}
   .atto-1 .azioni{flex-direction:column;align-items:flex-end;gap:2px}
   .atto-2 h2{font-size:28px}
   .atto-2 .testo{gap:8px;width:46%}
@@ -427,7 +473,7 @@ html:not(.js) .quadro>canvas,html:not(.js) .vivo,html:not(.js) .sei,html:not(.js
   .sei span{min-height:44px;font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}}
-@media print{.testa,.film,.ora-strada,.giostra,.vivo{display:none}}
+@media print{.schermo,.vetrina,.testa,.film,.ora-strada,.giostra,.vivo{display:none}}
 html:not(.js) .testa{position:absolute}
 
 /* ---------------------------------------------------------------- il marchio, che è anche il comando del tema: la «o» è un disco mezzo pieno e mezzo vuoto */
