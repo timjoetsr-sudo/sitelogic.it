@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cugina Iole · trattoria di famiglia</title>
+<meta name="description" content="La trattoria di Iole: il foglio del giorno scritto a mano, la sfoglia tirata a mattarello e la tavola da apparecchiare. Sito d'esempio di SiteLogic.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#120f0c">
+<link rel="icon" href="../../media/icona.svg" type="image/svg+xml">
+<link rel="preload" href="../../caratteri/federo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../comune/esempio.css">
+<link rel="stylesheet" href="stile.css">
+<link rel="stylesheet" href="tavola.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="gesto.js"></script>
+</head>
+<body>
+<aside class="esempio" aria-label="Sito d'esempio di SiteLogic">
+  <a href="../../#tavola"><span class="corto">‹ SiteLogic</span><span class="lungo">‹ Torna a SiteLogic</span></a>
+  <p><b>Stile d'esempio</b><span class="lungo"> · Cugina Iole non esiste, l'abbiamo inventato noi</span></p>
+  <a href="../../?stile=cugina-iole#contatto"><span class="corto">Lo voglio così ›</span><span class="lungo">Voglio un sito così ›</span></a>
+</aside>
+
+<div class="tovaglia">
+  <header class="apertura">
+    <i class="riga in-piedi" aria-hidden="true"></i>
+    <i class="riga distesa" aria-hidden="true"></i>
+    <h1 class="nome" data-contrasto="no" data-nome="Cugina Iole"><span data-nome="Cugina">Cugina</span> <span data-nome="Iole">Iole</span></h1>
+    <figure class="stampa mani">
+      <img class="vetrina-apre" src="media/mani-900.webp" srcset="media/mani-900.webp 900w, media/mani-1600.webp 1600w" sizes="(min-width: 900px) 56vw, 94vw" width="1600" height="1067" fetchpriority="high" alt="Le mani di Iole sul mattarello lungo, sopra la sfoglia, sul tavolo infarinato in una lama di sole">
+      <figcaption>Le mani sono le mie. Il mattarello era di nonna.</figcaption>
+    </figure>
+    <div class="benvenuto">
+      <p class="mano saluto">Siediti, che ti porto il pane.</p>
+      <p>Trattoria di famiglia. Undici tavoli, un foglio al giorno, e la porta che resta aperta finché c’è sugo.</p>
+      <p class="comandi"><a class="etichetta" href="#tavola">Apparecchia per me</a> <a class="sottolineato" href="#foglio">Che si mangia oggi?</a></p>
+    </div>
+    <div class="luce" aria-hidden="true"><i class="finestra"></i><i class="tendina"></i></div>
+  </header>
+
+  <main>
+    <section class="menu" id="foglio" aria-labelledby="titolo-menu">
+      <div class="testa-menu">
+        <h2 id="titolo-menu">Il foglio di oggi</h2>
+        <p>Lo scrivo la mattina, quando so che cosa c’è. Gli altri giorni li puoi sbirciare.</p>
+      </div>
+      <div class="blocco">
+        <div class="giorni" role="tablist" aria-label="Il foglio degli altri giorni"></div>
+        <div class="pila">
+        <article class="foglio" id="foglio-1" data-giorno="1" aria-labelledby="titolo-1">
+          <h3 id="titolo-1">Lunedì <span class="data"></span></h3>
+          <p class="chiuso">Chiuso.</p>
+          <p class="appunto">Dormo. Poi vado al mercato, poi faccio finta di riposarmi.</p>
+          <p class="appunto">Torna domani, che c’è la pasta e ceci.</p>
+        </article>
+        <article class="foglio" id="foglio-2" data-giorno="2" aria-labelledby="titolo-2">
+          <h3 id="titolo-2">Martedì <span class="data"></span></h3>
+          <h4>Primi</h4>
+          <ul><li><span class="piatto">Gnocchi al pomodoro</span><span class="prezzo">9</span></li><li><span class="piatto">Pasta e ceci, quella densa</span><span class="prezzo">8</span></li><li data-finito><span class="piatto">Spaghetti aglio, olio e pan grattato</span><span class="prezzo">7</span></li></ul>
+          <h4>Secondi</h4>
+          <ul><li data-finito><span class="piatto">Polpette al sugo di mia madre</span><span class="prezzo">11</span></li><li><span class="piatto">Coniglio alle olive</span><span class="prezzo">13</span></li><li><span class="piatto">Frittata di cipolle</span><span class="prezzo">8</span></li></ul>
+          <h4>Contorni</h4>
+          <ul><li><span class="piatto">Cicoria ripassata</span><span class="prezzo">4</span></li><li data-finito><span class="piatto">Patate al forno</span><span class="prezzo">4</span></li></ul>
+          <p class="appunto">Ieri era chiuso, oggi ho più voglia di cucinare che di parlare.</p>
+        </article>
+        <article class="foglio" id="foglio-3" data-giorno="3" aria-labelledby="titolo-3">
+          <h3 id="titolo-3">Mercoledì <span class="data"></span></h3>
+          <h4>Primi</h4>
+          <ul><li data-finito><span class="piatto">Lasagne, la fetta grossa</span><span class="prezzo">10</span></li><li><span class="piatto">Zuppa di lenticchie</span><span class="prezzo">8</span></li><li><span class="piatto">Rigatoni alla salsiccia</span><span class="prezzo">9</span></li></ul>
+          <h4>Secondi</h4>
+          <ul><li><span class="piatto">Arrosto di maiale con le mele</span><span class="prezzo">12</span></li><li data-finito><span class="piatto">Baccalà in umido</span><span class="prezzo">14</span></li><li><span class="piatto">Uova al pomodoro</span><span class="prezzo">7</span></li></ul>
+          <h4>Contorni</h4>
+          <ul><li><span class="piatto">Fagiolini e mentuccia</span><span class="prezzo">4</span></li><li data-finito><span class="piatto">Purè come si deve</span><span class="prezzo">4</span></li></ul>
+          <p class="appunto">Il coniglio era di ieri. Oggi niente coniglio, non insistere.</p>
+        </article>
+        <article class="foglio" id="foglio-4" data-giorno="4" aria-labelledby="titolo-4">
+          <h3 id="titolo-4">Giovedì <span class="data"></span></h3>
+          <h4>Primi</h4>
+          <ul><li data-finito><span class="piatto">Tagliatelle al ragù</span><span class="prezzo">10</span></li><li><span class="piatto">Ravioli di ricotta</span><span class="prezzo">11</span></li><li><span class="piatto">Minestrone, anche freddo</span><span class="prezzo">7</span></li></ul>
+          <h4>Secondi</h4>
+          <ul><li><span class="piatto">Spezzatino coi piselli</span><span class="prezzo">12</span></li><li data-finito><span class="piatto">Involtini al sugo</span><span class="prezzo">12</span></li><li><span class="piatto">Melanzane alla parmigiana</span><span class="prezzo">9</span></li></ul>
+          <h4>Contorni</h4>
+          <ul><li><span class="piatto">Insalata dell’orto</span><span class="prezzo">4</span></li><li><span class="piatto">Peperoni in padella</span><span class="prezzo">5</span></li></ul>
+          <p class="appunto">Giorno di sfoglia: se senti battere, sono io col mattarello.</p>
+        </article>
+        <article class="foglio" id="foglio-5" data-giorno="5" aria-labelledby="titolo-5">
+          <h3 id="titolo-5">Venerdì <span class="data"></span></h3>
+          <h4>Primi</h4>
+          <ul><li data-finito><span class="piatto">Spaghetti alle vongole</span><span class="prezzo">13</span></li><li><span class="piatto">Pasta e patate</span><span class="prezzo">8</span></li><li data-finito><span class="piatto">Zuppa di pesce, porta fame</span><span class="prezzo">14</span></li></ul>
+          <h4>Secondi</h4>
+          <ul><li><span class="piatto">Alici fritte</span><span class="prezzo">11</span></li><li><span class="piatto">Seppie coi piselli</span><span class="prezzo">13</span></li><li><span class="piatto">Frittata di patate</span><span class="prezzo">8</span></li></ul>
+          <h4>Contorni</h4>
+          <ul><li><span class="piatto">Finocchi all’arancia</span><span class="prezzo">4</span></li><li><span class="piatto">Bieta e limone</span><span class="prezzo">4</span></li></ul>
+          <p class="appunto">Pesce, perché è venerdì. Se non ti va, c’è la frittata.</p>
+        </article>
+        <article class="foglio" id="foglio-6" data-giorno="6" aria-labelledby="titolo-6">
+          <h3 id="titolo-6">Sabato <span class="data"></span></h3>
+          <h4>Primi</h4>
+          <ul><li data-finito><span class="piatto">Cannelloni ripieni</span><span class="prezzo">11</span></li><li><span class="piatto">Fettuccine ai funghi</span><span class="prezzo">11</span></li><li><span class="piatto">Pasta al forno coi bordi croccanti</span><span class="prezzo">9</span></li></ul>
+          <h4>Secondi</h4>
+          <ul><li><span class="piatto">Pollo coi peperoni</span><span class="prezzo">12</span></li><li data-finito><span class="piatto">Trippa, per chi la capisce</span><span class="prezzo">11</span></li><li><span class="piatto">Braciola alla brace</span><span class="prezzo">13</span></li></ul>
+          <h4>Contorni</h4>
+          <ul><li data-finito><span class="piatto">Carciofi quando ci sono</span><span class="prezzo">5</span></li><li><span class="piatto">Patate fritte a mano</span><span class="prezzo">4</span></li></ul>
+          <p class="appunto">Oggi si sta stretti. È più bello.</p>
+        </article>
+        <article class="foglio" id="foglio-0" data-giorno="0" aria-labelledby="titolo-0">
+          <h3 id="titolo-0">Domenica <span class="data"></span></h3>
+          <h4>Primi</h4>
+          <ul><li data-finito><span class="piatto">Tagliatelle al ragù, doppio ragù</span><span class="prezzo">11</span></li><li><span class="piatto">Tortellini in brodo</span><span class="prezzo">12</span></li><li><span class="piatto">Timballo della festa</span><span class="prezzo">11</span></li></ul>
+          <h4>Secondi</h4>
+          <ul><li data-finito><span class="piatto">Agnello con le patate</span><span class="prezzo">16</span></li><li><span class="piatto">Pollo arrosto</span><span class="prezzo">12</span></li><li><span class="piatto">Polpettone di zia</span><span class="prezzo">11</span></li></ul>
+          <h4>Contorni</h4>
+          <ul><li><span class="piatto">Sformato di spinaci</span><span class="prezzo">5</span></li><li><span class="piatto">Insalata, per la coscienza</span><span class="prezzo">4</span></li></ul>
+          <p class="appunto">Solo pranzo, si comincia presto e si finisce quando si finisce.</p>
+        </article>
+        </div>
+        <p class="piccolo">Piatti e prezzi d’esempio, in euro. Pane e coperto: il pane te lo porto io.</p>
+      </div>
+      <div class="accanto">
+        <figure class="stampa tagliatelle">
+          <img src="media/tagliatelle-640.webp" srcset="media/tagliatelle-640.webp 640w, media/tagliatelle-1200.webp 1200w" sizes="(min-width: 900px) 36vw, 76vw" width="1200" height="1600" loading="lazy" decoding="async" alt="Tagliatelle larghe al ragù con il formaggio grattugiato, in un piatto bianco a fiorellini">
+          <figcaption>Giovedì e domenica. Porta la camicia scura.</figcaption>
+        </figure>
+        <fieldset class="ore">
+          <legend>Che ore sono?</legend>
+          <span class="orologio" aria-hidden="true"><i class="quadrante"><b>12</b><b>3</b><b>6</b><b>9</b></i><i class="lancetta corta"></i><i class="lancetta lunga"></i><i class="vetro"></i></span>
+          <span class="scelte">
+            <label><input type="radio" name="ora" value="1230" checked><span>12:30</span></label>
+            <label><input type="radio" name="ora" value="1430"><span>14:30</span></label>
+          </span>
+          <p class="detto" role="status">C’è ancora tutto. Bravo, sei arrivato presto.</p>
+        </fieldset>
+      </div>
+      <div class="luce" aria-hidden="true"><i class="finestra"></i><i class="tendina"></i></div>
+    </section>
+
+    <section class="dolce" aria-labelledby="titolo-dolce">
+      <figure class="stampa tiramisu">
+        <img src="media/tiramisu-640.webp" srcset="media/tiramisu-640.webp 640w, media/tiramisu-1200.webp 1200w" sizes="(min-width: 900px) 44vw, 90vw" width="1200" height="1500" loading="lazy" decoding="async" alt="Una fetta alta di tiramisù coperta di cacao su un piattino grigio, con la forchetta, su un tavolo di legno chiaro">
+      </figure>
+      <div class="racconto">
+        <h2 id="titolo-dolce">Il tiramisù non lo scrivo</h2>
+        <p>Tanto lo chiedete tutti. C’è sempre, costa 5 euro e lo faccio la sera prima, perché deve pensarci su una notte intera.</p>
+        <p class="mano">Se ne avanza una fetta, è la mia.</p>
+      </div>
+    </section>
+    <i class="riga distesa orlo" aria-hidden="true"></i>
+  </main>
+</div>
+
+<section class="prenota" id="tavola" aria-labelledby="titolo-tavola">
+  <div class="testa-tavola">
+    <h2 id="titolo-tavola">Dai, apparecchiamo</h2>
+    <p>Dimmi chi viene: un piatto a testa, e il tavolo è tuo.</p>
+  </div>
+
+  <div class="scena">
+  <div class="sala">
+    <div class="sedie" aria-hidden="true"></div>
+    <img class="coda" src="media/coda.webp" width="420" height="420" alt="" hidden>
+    <div class="tavolo" aria-hidden="true"><i class="bordo"></i></div>
+    <div class="posti" aria-hidden="true"></div>
+    <img class="ciotola" src="media/ciotola.webp" width="420" height="420" alt="" hidden>
+    <img class="seggiolone" src="media/seggiolone.webp" width="420" height="420" alt="" hidden>
+    <div class="cartoncino" hidden><p class="riservato">Riservato</p><p class="chi"></p><p class="quando"></p></div>
+    <div class="luce" aria-hidden="true"><i class="finestra"></i><i class="tendina"></i></div>
+  </div>
+  <p class="esito" role="status"></p>
+  <button class="sottolineato ricomincia" type="button" hidden>Sparecchia e ricomincia</button>
+  </div>
+
+  <form class="quaderno" novalidate>
+    <noscript><p class="avviso">Per apparecchiare serve JavaScript. Se è spento, il menu si legge lo stesso.</p></noscript>
+    <fieldset class="quanti">
+      <legend>Quanti siete?</legend>
+      <button type="button" data-passo="-1" aria-label="Togli un posto">−</button>
+      <output id="numero" aria-live="polite">2</output>
+      <button type="button" data-passo="1" aria-label="Aggiungi un posto">+</button>
+      <p class="commento">In due: vi metto vicino alla finestra.</p>
+    </fieldset>
+    <fieldset class="extra">
+      <legend>Chi altro c’è?</legend>
+      <label><input type="checkbox" name="seggiolone"><span>Un seggiolone</span></label>
+      <label><input type="checkbox" name="cane"><span>Il cane, sotto il tavolo</span></label>
+    </fieldset>
+    <fieldset class="quando-vieni">
+      <legend>Che giorno?</legend>
+      <div class="date"></div>
+    </fieldset>
+    <fieldset class="pasto">
+      <legend>Pranzo o cena?</legend>
+      <label><input type="radio" name="pasto" value="pranzo" checked><span>Pranzo, 12:30</span></label>
+      <label><input type="radio" name="pasto" value="cena"><span>Cena, 20:00</span></label>
+    </fieldset>
+    <div class="campo">
+      <label for="nome">A che nome?</label>
+      <input id="nome" name="nome" type="text" maxlength="24" autocomplete="off" aria-describedby="errore-nome" required>
+      <p id="errore-nome" class="errore"></p>
+    </div>
+    <button class="etichetta" type="submit">Mettici il cartoncino</button>
+  </form>
+</section>
+
+<footer class="persiane">
+  <div class="insegna">
+    <p class="firma">Cugina Iole</p>
+    <div class="colonne">
+      <p><b>Dove</b>Via che non c’è, 9<br>quella con i gerani</p>
+      <p><b>Quando</b>Dal martedì al sabato, pranzo e cena<br>Domenica solo pranzo, lunedì chiuso</p>
+      <p><b>Telefono</b>Non c’è, come la via.<br>Se ci fosse, suonerebbe mentre scolo la pasta.</p>
+    </div>
+    <p class="mano">Chiudi la porta, che esce il gatto.</p>
+  </div>
+</footer>
+</body>
+</html>

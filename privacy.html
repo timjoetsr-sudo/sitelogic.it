@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="it" data-tema="nero">
+<head>
+<meta charset="utf-8">
+<script src="js/tema.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy, SiteLogic</title>
+<meta name="description" content="Come questo sito tratta i dati: niente cookie, niente statistiche, il modulo non spedisce niente.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://www.sitelogic.it/privacy.html">
+<link rel="icon" href="media/icona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/sito.css">
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="testa ferma"><div class="pagina"><button class="marchio" type="button" aria-label="SiteLogic, cambia tema. Ora: nero"><span aria-hidden="true">SiteL<svg class="disco" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25"/><path d="M10 1.75a8.25 8.25 0 0 1 0 16.5z"/></svg>gic</span></button><a class="marchio senza-js" href="index.html" aria-label="SiteLogic, pagina iniziale"><span aria-hidden="true">SiteL<svg class="disco" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25"/><path d="M10 1.75a8.25 8.25 0 0 1 0 16.5z"/></svg>gic</span></a></div></header>
+<main class="testo-lungo pagina" id="contenuto">
+  <h1>Privacy, in breve.</h1>
+  <h2>Questo sito</h2>
+  <p>Non usa cookie. Ricorda solo il tema che scegli, sul tuo dispositivo. Non ha strumenti di statistica né pubblicità.</p>
+  <h2>Il modulo</h2>
+  <p>Quello che scrivi resta nella pagina aperta sul tuo dispositivo. Il modulo prepara un messaggio e non lo spedisce. Se lo mandi tu, per e-mail o WhatsApp, lo riceviamo e lo usiamo per risponderti. In quel caso valgono anche le regole del servizio che hai scelto.</p>
+  <h2>Gli stili d'esempio</h2>
+  <p>Le scelte che fai per prova non vengono salvate né spedite. Le prenotazioni sono finte e non partono.</p>
+  <h2>Il server</h2>
+  <p>Chi ospita il sito può registrare dati tecnici delle visite, come l'indirizzo IP, per farlo funzionare e proteggerlo.</p>
+  <h2>Chi risponde</h2>
+  <p>Titolare: <span id="titolare">da inserire</span>.</p>
+  <p>Puoi chiedere di vedere, correggere o cancellare i dati che ci hai mandato scrivendo al titolare. Puoi anche rivolgerti al Garante per la protezione dei dati personali.</p>
+  <p><a class="rigo" href="index.html">Torna al sito</a></p>
+</main>
+<script type="module">
+  import { CONFIG, manca } from './config.js';
+  const veri = [CONFIG.studio.chi, CONFIG.studio.sede, CONFIG.studio.email].filter((v) => !manca(v));
+  if (veri.length) document.getElementById('titolare').textContent = veri.join(', ');
+</script>
+</body>
+</html>

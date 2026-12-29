@@ -1,0 +1,19 @@
+/* La fascetta «stile d'esempio», uguale nei sei siti disegnati da noi. Sta in cima, alta 44 px, e resta visibile. */
+@font-face { font-family: 'Rosario'; src: url('../../caratteri/rosario.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
+@view-transition { navigation: auto; }
+:root { --esempio: 44px; scroll-padding-top: calc(var(--esempio) + 16px); }
+.esempio { position: sticky; top: 0; z-index: 900; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-sizing: border-box; height: var(--esempio); margin: 0; padding: 0 max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left)); background: #14130f; box-shadow: inset 0 -1px rgba(245, 241, 232, .2), 0 8px 22px -14px #000; color: #f5f1e8; font: 500 15px/1 'Rosario', 'Gill Sans', sans-serif; letter-spacing: 0; text-transform: none; }
+.esempio p { flex: 1; min-width: 0; margin: 0; overflow: hidden; text-align: center; text-overflow: ellipsis; white-space: nowrap; color: #cfc9ba; font-size: 14px; }
+.esempio p b { color: #a9cdb9; font-weight: 700; }
+.esempio a { flex: none; display: inline-flex; align-items: center; height: 44px; padding: 0 4px; color: #f5f1e8; font-weight: 600; text-decoration: none; }
+.esempio a:hover { color: #a9cdb9; }
+.esempio a:focus-visible { outline: 2px solid #a9cdb9; outline-offset: -4px; border-radius: 4px; }
+.esempio .lungo { display: none; }
+/* sul telefono non c'è posto per la frase intera, ma che il locale è inventato si deve leggere comunque */
+@media (max-width: 759px) { .esempio p b::after { content: ' · locale inventato'; font-weight: 500; color: #cfc9ba; } .esempio { font-size: 13px; gap: 4px; } .esempio p { font-size: 13px; } }
+@media (min-width: 760px) { .esempio .lungo { display: inline; } .esempio .corto { display: none; } .esempio { padding-inline: 20px; } }
+/* la foto d'apertura nasce dalla vetrina della via */
+.vetrina-apre { view-transition-name: vetrina; }
+::view-transition-group(vetrina) { animation-duration: .7s; animation-timing-function: cubic-bezier(.2, .7, .1, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Prima: che cosa trova oggi un cliente</title>
+<style>
+/* La schermata «prima»: una ricerca qualsiasi, senza marchi. Disegnata a 390x844, è la stessa incollata nel telefono 3D (scene/schermi/prima.png). */
+@font-face{font-family:Inter;src:url(../caratteri/inter-opsz.woff2) format("woff2");font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:390px;height:844px;overflow:hidden;background:#161719}
+body{color:#b9bcc1;font:400 14px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.stato{display:flex;justify-content:space-between;align-items:center;height:48px;padding:6px 30px 0;font-size:15px;font-weight:600;color:#d4d6d9}
+.stato i{width:25px;height:12px;border:1px solid #8a8d92;border-radius:3px;background:linear-gradient(90deg,#c9554d 0 22%,transparent 0) content-box;padding:1px}
+.cerca{margin:4px 14px 0;height:46px;border-radius:23px;background:#26282b;display:flex;align-items:center;gap:12px;padding:0 18px;font-size:16px;color:#d9dbde}
+.cerca b{width:13px;height:13px;border:2px solid #8a8d92;border-radius:50%;flex:none}
+.voci{display:flex;gap:24px;padding:14px 20px 10px;border-bottom:1px solid #2b2d30;font-size:13px;color:#83868c}
+.voci span:first-child{color:#d9dbde;box-shadow:0 11px 0 -9px #d9dbde}
+.scheda{padding:16px 18px;border-bottom:7px solid #0f1011}
+h1{font-size:21px;font-weight:500;color:#e4e5e7;letter-spacing:-.01em}
+.sotto{color:#83868c;font-size:13px}
+.senza{margin:12px 0;height:74px;border:1px dashed #3a3d41;border-radius:10px;display:grid;place-items:center;color:#6f7278;font-size:13px}
+dl{display:grid;grid-template-columns:62px 1fr;row-gap:5px;font-size:14px}
+dt{color:#7b7e84}
+.chiuso{color:#e3776d;font-weight:600}
+.dubbio{display:block;color:#83868c;font-size:12.5px}
+.voce{padding:13px 18px 12px;border-bottom:1px solid #26282b}
+.voce small{display:block;font-size:12px;color:#83868c;margin-bottom:3px}
+.voce h2{font-size:17px;font-weight:450;color:#8fa9d6;line-height:1.3;margin-bottom:4px}
+.voce p{font-size:13px;color:#9a9da3}
+.pdf{display:grid;grid-template-columns:1fr 116px;gap:14px;align-items:start}
+/* il menu in PDF: una foto storta di un foglio, scritto troppo piccolo per leggerlo dal telefono */
+.foglio{justify-self:end;width:80px;height:100px;background:#cfccc4;transform:rotate(2.4deg);padding:7px 6px;overflow:hidden;box-shadow:0 2px 10px #0008}
+.foglio b{display:block;text-align:center;color:#4a4740;font:700 6px/1.4 serif;margin-bottom:4px}
+.foglio p{color:#5d5a53;font:400 3.1px/1.75 serif;text-align:justify;filter:blur(.3px)}
+em{font-style:normal;color:#7fbf8e}
+.foto{width:96px;height:80px;justify-self:end;border-radius:10px;background:radial-gradient(circle at 46% 56%,#8a7a5c 0 17%,#6c6a66 18% 31%,transparent 32%),#33353a}
+.vuoto{margin:14px 14px 0;height:58px;border:1px dashed #56595f;border-radius:12px;display:grid;place-items:center;color:#d9dbde;font-size:15px}
+.tag{display:inline-block;margin-top:8px;padding:1px 6px;border:1px solid #4a4d52;border-radius:4px;font-size:11px;color:#b9bcc1}
+.barra{position:fixed;inset:auto 0 0;height:30px;background:#161719;display:grid;place-items:center}
+.barra i{width:134px;height:5px;border-radius:3px;background:#d4d6d9}
+</style>
+</head>
+<body>
+<div class="stato"><span>20:41</span><i></i></div>
+<div class="cerca"><b></b>tagliatelle al ragù vicino a me</div>
+<div class="voci"><span>Tutto</span><span>Mappe</span><span>Immagini</span><span>Notizie</span></div>
+<div class="voce"><small>Portale di consegne</small><h2>Tagliatelle al ragù a casa tua</h2><p>Consegna in 35 minuti, se va bene.</p><span class="tag">Ordina ora</span></div>
+<div class="voce pdf">
+  <div><small>Un altro locale, a 600 metri</small><h2>«Tagliatelle tirate a mano»</h2><p><em>Aperto adesso</em></p></div>
+  <div class="foto" aria-hidden="true"></div>
+</div>
+<div class="voce"><small>Classifica di un sito qualsiasi</small><h2>I 10 posti dove mangiarle</h2><p>Aggiornata chissà quando. Metà dei locali ha chiuso.</p></div>
+<div class="voce pdf">
+  <div><small>Menu in PDF, 14 MB</small><h2>Menu_estate_def2.pdf</h2><p>Scansione storta, caricata anni fa.</p></div>
+  <div class="foglio" aria-hidden="true"><b>MENU ESTATE</b><p></p><p></p><p></p></div>
+</div>
+<div class="vuoto">Il tuo locale non compare.</div>
+<div class="barra"><i></i></div>
+<script>
+// righe fitte del foglio: parole qualsiasi, tanto non si devono leggere
+const P = 'tagliolini al ragù bianco .... 14 risotto del giorno .... 16 guancia brasata con purè .... 19 coperto e pane .... 3 ';
+document.querySelectorAll('.foglio p').forEach((p, i) => { p.textContent = P.slice(i * 17) + P.slice(0, 60); });
+</script>
+</body>
+</html>

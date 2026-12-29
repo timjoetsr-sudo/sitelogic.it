@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ultima Rampa · bar sul tetto</title>
+<meta name="description" content="Ultima Rampa, bar sul tetto. Apre un’ora prima del tramonto e chiude all’una. Scegli l’ora: cambiano il cielo, la carta e il tuo tavolo.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#15103a">
+<link rel="icon" href="../../media/icona.svg" type="image/svg+xml">
+<link rel="preload" href="../../caratteri/syncopate.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../comune/esempio.css">
+<link rel="stylesheet" href="stile.css">
+<script type="module" src="gesto.js"></script>
+</head>
+<body>
+<aside class="esempio" aria-label="Sito d'esempio di SiteLogic">
+  <a href="../../#tavola"><span class="corto">‹ SiteLogic</span><span class="lungo">‹ Torna a SiteLogic</span></a>
+  <p><b>Stile d'esempio</b><span class="lungo"> · Ultima Rampa non esiste, l'abbiamo inventato noi</span></p>
+  <a href="../../?stile=ultima-rampa#contatto"><span class="corto">Lo voglio così ›</span><span class="lungo">Voglio un sito così ›</span></a>
+</aside>
+
+<header class="apertura" id="apertura">
+  <div class="scena" id="scena">
+    <div class="quadro">
+      <img class="vetrina-apre luce-sera" src="media/sera-1000.webp" srcset="media/sera-1000.webp 1000w, media/sera-2048.webp 2048w" sizes="max(100vw, 146svh)" width="2048" height="1408" fetchpriority="high" alt="La città vista dall'alto al tramonto: una torre, una cupola e le case che si accendono sotto un cielo arancio e rosa">
+      <img class="luce-oro" src="media/oro-1000.webp" srcset="media/oro-1000.webp 1000w, media/oro-2048.webp 2048w" sizes="max(100vw, 146svh)" width="2048" height="1408" decoding="async" alt="">
+      <img class="luce-notte" src="media/notte-1000.webp" srcset="media/notte-1000.webp 1000w, media/notte-2048.webp 2048w" sizes="max(100vw, 146svh)" width="2048" height="1408" decoding="async" alt="">
+      <i class="velo" aria-hidden="true"></i>
+      <div class="astri" aria-hidden="true">
+        <i class="alone"></i><i class="sole"></i>
+        <svg class="luna" viewBox="-20 -20 40 40"><defs><clipPath id="chiaro"><path id="spicchio"/></clipPath><radialGradient id="crosta" cx=".42" cy=".4"><stop offset=".2" stop-color="#fffaf0"/><stop offset=".8" stop-color="#f3e2c6"/><stop offset="1" stop-color="#cdb596"/></radialGradient><filter id="mari" x="-.5" y="-.5" width="2" height="2"><feGaussianBlur stdDeviation=".75"/></filter></defs><circle r="12" class="buia"/><g clip-path="url(#chiaro)"><circle r="12" fill="url(#crosta)"/><g filter="url(#mari)" fill="#a8937f" opacity=".72"><ellipse cx="-4.6" cy="-3" rx="3.6" ry="4.2"/><ellipse cx="1.8" cy="-5.6" rx="2.5" ry="2.1"/><ellipse cx="4.8" cy="-2.2" rx="2.2" ry="2.5"/><ellipse cx="7.8" cy="-4" rx="1.2" ry="1.5"/><ellipse cx="-5.6" cy="3.2" rx="2.6" ry="1.9"/><ellipse cx="-1" cy="5.4" rx="1.7" ry="1.3"/></g><circle cx="1.4" cy="8.6" r=".7" fill="#fff"/></g></svg>
+        <i class="aereo"></i>
+      </div>
+    </div>
+  </div>
+  <div class="insegna">
+    <h1 class="neon grande"><span>Ultima</span> <span>Rampa</span></h1>
+    <p class="motto">Ancora una rampa e sei in cielo.</p>
+    <p class="consiglio" id="consiglio">Apriamo un’ora prima del tramonto, ogni giorno a un’ora diversa. Chiudiamo all’una.</p>
+    <a class="comando" href="#prenota">Prendi un tavolo</a>
+  </div>
+  <div class="quadrante" id="quadrante">
+    <div class="arco" aria-hidden="true"><div class="disco"></div><div class="tacche" id="tacche"></div><i class="pomello" id="pomello"></i></div>
+    <p class="lettura"><b id="adesso">SERA</b><span id="aria">L’ora comanda tutto.</span></p>
+    <label class="nascosto" for="ora">L’ora della sera: sposta il sole</label>
+    <input type="range" id="ora" min="960" max="1500" step="15" value="1020" disabled>
+  </div>
+</header>
+
+<main>
+  <section class="menu" id="carta" aria-labelledby="titolo-carta">
+    <figure class="bicchiere">
+      <img src="media/cocktail-640.webp" srcset="media/cocktail-640.webp 640w, media/cocktail-1200.webp 1200w" sizes="(min-width: 900px) 44vw, 100vw" width="1200" height="1600" loading="lazy" decoding="async" alt="Un bicchiere di cristallo intagliato con ghiaccio e una fetta d’arancia; dietro, luci calde sfocate">
+      <i class="liquido" aria-hidden="true"></i><i class="bagliore" aria-hidden="true"></i>
+    </figure>
+    <div class="scala">
+      <h2 id="titolo-carta"><span class="neon" id="ora-carta">La carta</span></h2>
+      <div class="turni" id="turni" role="group" aria-label="Le tre carte della sera" hidden>
+        <button type="button" data-turno="aperitivo">Aperitivo</button><button type="button" data-turno="cena">Cena</button><button type="button" data-turno="dopo">Dopo</button>
+      </div>
+      <div class="carte">
+        <div class="carta" id="carta-aperitivo" data-carta="aperitivo">
+          <h3>Aperitivo</h3>
+          <ol class="rampa">
+            <li style="--i:0;--luce:#5dffa8"><button type="button" class="gradino" aria-pressed="false" data-luce="#5dffa8"><span class="nome">Quarto piano</span><span class="prezzo">11 €</span><span class="dentro">vermut bianco, sambuco, lime, menta</span></button></li>
+            <li style="--i:1;--luce:#58b4ff"><button type="button" class="gradino" aria-pressed="false" data-luce="#58b4ff"><span class="nome">Antenna</span><span class="prezzo">12 €</span><span class="dentro">gin ai fiori blu, ginepro, tonica</span></button></li>
+            <li style="--i:2;--luce:#ff5c93"><button type="button" class="gradino" aria-pressed="false" data-luce="#ff5c93"><span class="nome">Fiato corto</span><span class="prezzo">11 €</span><span class="dentro">pompelmo rosa, gin, rosmarino, sale sul bordo</span></button></li>
+            <li style="--i:3;--luce:#ffe066"><button type="button" class="gradino" aria-pressed="false" data-luce="#ffe066"><span class="nome">Panni stesi</span><span class="prezzo">12 €</span><span class="dentro">gin, camomilla, limone, albume</span></button></li>
+            <li style="--i:4;--luce:#ff5a26"><button type="button" class="gradino" aria-pressed="false" data-luce="#ff5a26"><span class="nome">Pianerottolo</span><span class="prezzo">10 €</span><span class="dentro">bitter, vermut rosso, arancia. Il primo che si beve quassù</span></button></li>
+          </ol>
+          <p class="postilla">Con ogni bicchiere arrivano olive, pane caldo e alici.</p>
+        </div>
+        <div class="carta" id="carta-cena" data-carta="cena">
+          <h3>Cena</h3>
+          <ol class="rampa">
+            <li style="--i:0;--luce:#c77dff"><button type="button" class="gradino" aria-pressed="false" data-luce="#c77dff"><span class="nome">Melanzana arrosto</span><span class="prezzo">15 €</span><span class="dentro">miele, menta, mandorle. Con un rosato fresco</span></button></li>
+            <li style="--i:1;--luce:#ff4f7b"><button type="button" class="gradino" aria-pressed="false" data-luce="#ff4f7b"><span class="nome">Polpo alla brace</span><span class="prezzo">20 €</span><span class="dentro">patata affumicata, limone. Con un rosso leggero</span></button></li>
+            <li style="--i:2;--luce:#ffd84d"><button type="button" class="gradino" aria-pressed="false" data-luce="#ffd84d"><span class="nome">Spaghettone</span><span class="prezzo">18 €</span><span class="dentro">limone, bottarga, pane tostato. Con un bianco salato</span></button></li>
+            <li style="--i:3;--luce:#ff4a3a"><button type="button" class="gradino" aria-pressed="false" data-luce="#ff4a3a"><span class="nome">Tartare</span><span class="prezzo">17 €</span><span class="dentro">manzo, nocciole, senape. Con un rosso serio</span></button></li>
+            <li style="--i:4;--luce:#ffad42"><button type="button" class="gradino" aria-pressed="false" data-luce="#ffad42"><span class="nome">Pane, burro e alici</span><span class="prezzo">12 €</span><span class="dentro">si comincia tutti da qui. Con una birra chiara</span></button></li>
+          </ol>
+          <p class="postilla">Pochi piatti, che la cucina è salita a piedi pure lei. Accanto, il suo bicchiere.</p>
+        </div>
+        <div class="carta" id="carta-dopo" data-carta="dopo">
+          <h3>Dopo</h3>
+          <ol class="rampa">
+            <li style="--i:0;--luce:#ffd27a"><button type="button" class="gradino" aria-pressed="false" data-luce="#ffd27a"><span class="nome">L’ultimo che chiude</span><span class="prezzo">8 €</span><span class="dentro">camomilla, miele, arancia. Senza alcol, per chi guida</span></button></li>
+            <li style="--i:1;--luce:#a8ff5c"><button type="button" class="gradino" aria-pressed="false" data-luce="#a8ff5c"><span class="nome">Il vicino protesta</span><span class="prezzo">12 €</span><span class="dentro">tequila, peperoncino, lime, sale</span></button></li>
+            <li style="--i:2;--luce:#ff7a3d"><button type="button" class="gradino" aria-pressed="false" data-luce="#ff7a3d"><span class="nome">Si spegne da sola</span><span class="prezzo">14 €</span><span class="dentro">whisky torbato, amaro, cioccolato</span></button></li>
+            <li style="--i:3;--luce:#7de3ff"><button type="button" class="gradino" aria-pressed="false" data-luce="#7de3ff"><span class="nome">Luce delle scale</span><span class="prezzo">12 €</span><span class="dentro">grappa, pera, zenzero</span></button></li>
+            <li style="--i:4;--luce:#ff5f6e"><button type="button" class="gradino" aria-pressed="false" data-luce="#ff5f6e"><span class="nome">Corrimano</span><span class="prezzo">13 €</span><span class="dentro">rum scuro, caffè, cardamomo</span></button></li>
+          </ol>
+          <p class="postilla">La cucina è scesa. Il banco no.</p>
+        </div>
+      </div>
+      <p class="nota">Piatti e prezzi d’esempio.</p>
+    </div>
+  </section>
+
+  <section class="prenota" id="prenota" aria-labelledby="titolo-prenota">
+    <div class="modulo">
+      <h2 id="titolo-prenota">Accendi il tuo tavolo</h2>
+      <noscript><p class="avviso">Per provare la prenotazione serve JavaScript. Tutto il resto si legge anche così.</p></noscript>
+      <form id="modulo" novalidate hidden>
+        <fieldset class="giorni"><legend>Che sera</legend><div id="giorni"></div></fieldset>
+        <div class="coppia"><div class="riga-ora">
+          <span id="et-ora">A che ora</span>
+          <div role="group" aria-labelledby="et-ora"><button type="button" id="prima" aria-label="Un quarto d’ora prima">−</button><output id="ora-scelta" for="ora">17:00</output><button type="button" id="dopo" aria-label="Un quarto d’ora dopo">+</button></div>
+          <p id="luce-scelta"></p>
+        </div>
+        <fieldset class="quanti"><legend>In quanti</legend><div id="quanti"></div></fieldset></div>
+        <fieldset class="posti"><legend>Dove</legend>
+          <label><input type="radio" name="dove" value="Al parapetto" checked><span><b>Al parapetto</b> il più vicino al cielo. Porta una giacca</span></label>
+          <label><input type="radio" name="dove" value="Al banco"><span><b>Al banco</b> si parla con chi versa</span></label>
+          <label><input type="radio" name="dove" value="Sul divano"><span><b>Sul divano</b> dopo un’ora non ti alzi più</span></label>
+        </fieldset>
+        <div class="campo"><label for="nome">Il nome da accendere</label><input id="nome" name="nome" type="text" maxlength="12" autocomplete="given-name" spellcheck="false" aria-describedby="errore"></div>
+        <p class="errore" id="errore" role="alert"></p>
+        <button class="comando pieno" type="submit" id="accendi">Accendi l’insegna</button>
+      </form>
+    </div>
+    <div class="biglietto" id="biglietto" data-stato="spento">
+      <img src="media/notte-1000.webp" width="2048" height="1408" loading="lazy" decoding="async" alt="">
+      <div class="vista"><div class="lastra">
+        <i class="vite"></i><i class="vite"></i><i class="vite"></i><i class="vite"></i>
+        <div class="scritta" aria-hidden="true">
+          <p class="neon tubo nome-tubo" id="t-nome">Il tuo nome</p>
+          <p class="neon tubo ora-tubo" id="t-ora">17:00</p>
+          <p class="neon tubo dove-tubo" id="t-dove">Al parapetto</p>
+          <p class="neon tubo giorno-tubo" id="t-giorno">Stasera, in due</p>
+        </div>
+      </div>
+      <div class="esito" id="esito" role="status"></div>
+      <button type="button" class="comando" id="ricomincia" hidden>Spegni e ricomincia</button></div>
+    </div>
+  </section>
+</main>
+
+<footer class="piede">
+  <div class="scena dietro" aria-hidden="true"><div class="quadro">
+    <img src="media/sera-1000.webp" srcset="media/sera-1000.webp 1000w, media/sera-2048.webp 2048w" sizes="max(100vw, 146svh)" width="2048" height="1408" loading="lazy" decoding="async" alt="">
+    <img class="luce-oro" src="media/oro-1000.webp" srcset="media/oro-1000.webp 1000w, media/oro-2048.webp 2048w" sizes="max(100vw, 146svh)" width="2048" height="1408" loading="lazy" decoding="async" alt="">
+    <img class="luce-notte" src="media/notte-1000.webp" srcset="media/notte-1000.webp 1000w, media/notte-2048.webp 2048w" sizes="max(100vw, 146svh)" width="2048" height="1408" loading="lazy" decoding="async" alt="">
+  </div></div>
+  <p class="gradoni"><span>L’ascensore</span> <span>si ferma</span> <span>al quarto.</span></p>
+  <div class="fondo"><div class="dati">
+    <p><b>Via che non c’è, 9</b>quinto piano, l’ultima rampa è a piedi. Se non ce la fai, chiama: scendiamo noi col bicchiere.</p>
+    <p><b id="orari">Da un’ora prima del tramonto all’una</b><span id="luna-testo">Tutte le sere. Se piove, il banco è al coperto.</span></p>
+  </div>
+  <p class="coda">Ultima Rampa è un locale inventato da SiteLogic. <a href="#apertura">Torna su, che si vede meglio</a></p></div>
+</footer>
+</body>
+</html>

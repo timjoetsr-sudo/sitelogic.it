@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nove Sedie · una sera, una luce, nove posti</title>
+<meta name="description" content="Una sala, nove sedie, una candela. Nove passi dalle 20:30 alle 23:00, tre sere la settimana. Sito d'esempio di un locale inventato.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#120f0c">
+<link rel="icon" href="../../media/icona.svg" type="image/svg+xml">
+<link rel="preload" href="../../caratteri/ysabeau.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../comune/esempio.css">
+<link rel="stylesheet" href="stile.css">
+<script type="module" src="gesto.js"></script>
+</head>
+<body>
+<aside class="esempio" aria-label="Sito d'esempio di SiteLogic">
+  <a href="../../#tavola"><span class="corto">‹ SiteLogic</span><span class="lungo">‹ Torna a SiteLogic</span></a>
+  <p><b>Stile d'esempio</b><span class="lungo"> · Nove Sedie non esiste, l'abbiamo inventato noi</span></p>
+  <a href="../../?stile=nove-sedie#contatto"><span class="corto">Lo voglio così ›</span><span class="lungo">Voglio un sito così ›</span></a>
+</aside>
+
+<header class="apertura" id="inizio">
+  <div class="scena">
+    <img class="vetrina-apre" src="media/capasanta-1800.webp" srcset="media/capasanta-900.webp 900w, media/capasanta-1800.webp 1800w" sizes="(max-width: 759px) 190vw, 100vw" width="1800" height="1200" fetchpriority="high" alt="Capesante scottate con asparagi in un piatto scuro, nella luce bassa e calda della sala.">
+    <div class="buio" aria-hidden="true"></div>
+  </div>
+  <nav class="vie" aria-label="In questa pagina">
+    <a href="#percorso">La serata</a>
+    <a href="#tavolo">Il tavolo</a>
+    <a href="#dove">Dove</a>
+  </nav>
+  <!-- il colore del nome viene dalla luce (background-clip): il controllo automatico non lo sa misurare, a mano è almeno 4,9 -->
+  <h1 data-contrasto="no"><span class="riga">Nove</span> <span class="riga">Sedie</span></h1>
+  <div class="invito">
+    <p class="detto">Una sera, una luce, nove&nbsp;posti.</p>
+    <a class="comando" href="#tavolo">Prendi una sedia</a>
+  </div>
+  <span class="fiamma guida" aria-hidden="true"><i></i></span>
+</header>
+
+<main>
+  <section class="percorso" id="percorso" aria-labelledby="titolo-percorso">
+    <div class="foto" data-piatto="capasanta">
+      <div class="lastra">
+        <img src="media/capasanta-1800.webp" srcset="media/capasanta-900.webp 900w, media/capasanta-1800.webp 1800w" sizes="(max-width: 759px) 110vw, 90vw" width="1800" height="1200" loading="lazy" decoding="async" alt="La capasanta delle 21:00, scottata, nel piatto scuro.">
+        <img class="seconda" src="media/barbabietola-1800.webp" srcset="media/barbabietola-900.webp 900w, media/barbabietola-1800.webp 1800w" sizes="(max-width: 759px) 110vw, 90vw" width="1800" height="1200" loading="lazy" decoding="async" alt="Il dolce rosso delle 22:35: frutti rossi, petali e una quenelle di gelato sul gres scuro.">
+      </div>
+      <p class="ora" aria-hidden="true"><span class="orologio">20:30</span></p>
+    </div>
+    <div class="serata">
+      <h2 id="titolo-percorso">Si comincia insieme. Si&nbsp;finisce al&nbsp;buio.</h2>
+      <p class="premessa">Un menu solo, uguale per tutti e nove. Quando arrivi chiediamo che cosa non mangi, poi non devi decidere più niente.</p>
+      <div class="corda">
+        <div class="filo" aria-hidden="true"><span class="cera"></span><span class="arso"></span><span class="fiamma"><i></i></span></div>
+        <ol class="passi">
+          <li><time datetime="20:30">20:30</time><div><h3>Pane nero</h3><p>segale, burro affumicato, sale che scrocchia</p></div></li>
+          <li><time datetime="20:45">20:45</time><div><h3>Brodo di cipolla</h3><p>cipolla bruciata, alloro. Si beve dalla tazza</p></div></li>
+          <li data-foto="capasanta"><time datetime="21:00">21:00</time><div><h3>Capasanta</h3><p>scottata da un lato solo, prezzemolo, nocciola</p></div></li>
+          <li><time datetime="21:15">21:15</time><div><h3>Uovo e patata</h3><p>tuorlo, patata sotto la cenere, erba cipollina</p></div></li>
+          <li><time datetime="21:35">21:35</time><div><h3>Riso al limone nero</h3><p>limone secco, burro acido, pepe</p></div></li>
+          <li><time datetime="21:55">21:55</time><div><h3>Rombo</h3><p>cotto sull'osso, fondo di vongole, bietola</p></div></li>
+          <li><time datetime="22:15">22:15</time><div><h3>Agnello e fieno</h3><p>spalla lenta, fieno, cicoria. Si mangia col cucchiaio</p></div></li>
+          <li data-foto="barbabietola"><time datetime="22:35">22:35</time><div><h3>Frutti rossi</h3><p>lampone, petali, gelato di latte. È il dolce, fidati</p></div></li>
+          <li><time datetime="23:00">23:00</time><div><h3>Miele</h3><p>una cucchiaiata, e soffiamo sulla candela</p></div></li>
+        </ol>
+      </div>
+      <p class="conto"><b>Nove passi, 110&nbsp;€.</b> Col vino, 165. Con l'acqua di casa, sempre 110. <small>Piatti e prezzi d'esempio.</small></p>
+    </div>
+  </section>
+
+  <section class="prenota" id="tavolo" aria-labelledby="titolo-tavolo">
+    <div class="sala" role="group" aria-label="Il tavolo visto dall'alto. Usa le frecce per girare intorno, spazio per prendere una sedia">
+      <div class="sedie" aria-hidden="true"></div>
+      <img class="piano" src="media/tavolo.webp" width="1100" height="1100" loading="lazy" decoding="async" alt="Un tavolo tondo con la tovaglia di lino, nove piatti di gres nero, nove lumini e una candela accesa in mezzo.">
+      <div class="lumi" aria-hidden="true"></div>
+      <div class="posti"></div>
+    </div>
+    <div class="scelte">
+      <h2 id="titolo-tavolo">Quale prendi?</h2>
+      <p class="premessa">Tocca una sedia e si accende il suo lume. Da una a quattro: in cinque si comincia a gridare. Quelle in ombra sono già prese.</p>
+      <noscript><p class="avviso">Per provare a prenotare serve JavaScript. Il resto della pagina si legge lo stesso.</p></noscript>
+      <form novalidate>
+        <fieldset class="sere"><legend>Che sera</legend><div class="giorni"></div></fieldset>
+        <p class="frase" aria-live="polite"></p>
+        <div class="chi"><label for="nome">A che nome?</label><input id="nome" name="nome" type="text" autocomplete="given-name" maxlength="40" enterkeyhint="done"></div>
+        <button class="comando" type="submit">Tienimi il posto</button>
+      </form>
+      <p class="esito" role="status" tabindex="-1"></p>
+      <button class="comando ancora" type="button" hidden>Rifacciamo</button>
+    </div>
+  </section>
+</main>
+
+<footer class="fine" id="dove">
+  <span class="fiamma lume" aria-hidden="true"><i></i><b></b><b></b></span>
+  <p class="saluto">Alle undici la&nbsp;soffiamo.</p>
+  <button class="comando soffia" type="button" hidden>Soffia tu</button>
+  <div class="recapiti">
+    <p>Via che non c'è, 9<br>campanello senza nome, suona piano</p>
+    <p>Giovedì, venerdì, sabato<br>porta aperta dalle 20:15, si comincia alle 20:30</p>
+    <p>Telefono spento durante la cena<br>e anche dopo: il locale è inventato</p>
+  </div>
+</footer>
+</body>
+</html>

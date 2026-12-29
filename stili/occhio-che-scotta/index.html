@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Occhio che Scotta · pizzeria popolare</title>
+  <meta name="description" content="Pizzeria popolare con il forno sempre acceso. Scegli dal listone, strappa la comanda, sposta il gomito. Sito d'esempio di SiteLogic: il locale non esiste.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#17110d">
+  <link rel="icon" href="../../media/icona.svg" type="image/svg+xml">
+  <link rel="preload" href="../../caratteri/bowlby-one.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../comune/esempio.css">
+  <link rel="stylesheet" href="stile.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="gesto.js"></script>
+</head>
+<body>
+<aside class="esempio" aria-label="Sito d'esempio di SiteLogic">
+  <a href="../../#tavola"><span class="corto">‹ SiteLogic</span><span class="lungo">‹ Torna a SiteLogic</span></a>
+  <p><b>Stile d'esempio</b><span class="lungo"> · Occhio che Scotta non esiste, l'abbiamo inventato noi</span></p>
+  <a href="../../?stile=occhio-che-scotta#contatto"><span class="corto">Lo voglio così ›</span><span class="lungo">Voglio un sito così ›</span></a>
+</aside>
+
+<header class="apertura">
+  <div class="stanza" aria-hidden="true">
+    <div class="muro">
+      <div class="bocca"><img src="media/fuoco-560.webp" width="560" height="400" alt=""><canvas id="fuoco"></canvas></div>
+      <picture>
+        <source media="(max-aspect-ratio: 4/5)" srcset="media/muro-1000.webp" width="1000" height="1200">
+        <img class="mattonelle" src="media/muro-2000.webp" width="2000" height="1200" alt="">
+      </picture>
+      <div class="vampa"></div>
+    </div>
+  </div>
+  <h1 class="insegna">
+    <picture>
+      <source media="(max-aspect-ratio: 4/5)" srcset="media/insegna-alta-640.webp 640w, media/insegna-alta-1080.webp 1080w" sizes="min(94vw, 560px)" width="1080" height="951">
+      <img src="media/insegna-larga-1700.webp" srcset="media/insegna-larga-1000.webp 1000w, media/insegna-larga-1700.webp 1700w" sizes="min(62vw, 1240px)" width="1700" height="871" alt="Occhio che Scotta" fetchpriority="high">
+    </picture>
+  </h1>
+  <div class="pizza" id="pizza"><div class="esce"><div class="gira">
+    <img class="vetrina-apre" src="media/pizza-1024.webp" srcset="media/pizza-560.webp 560w, media/pizza-760.webp 760w, media/pizza-920.webp 920w, media/pizza-1024.webp 1024w" sizes="(max-aspect-ratio: 4/5) 108vw, min(49vw, 980px)" width="1024" height="1024" alt="Una margherita appena sfornata, col cornicione gonfio e bruciacchiato" fetchpriority="high">
+  </div></div></div>
+  <p class="grido">È quello che gridiamo quando arriva. <b>Tu sposta il gomito.</b></p>
+  <a class="tasto-smalto" href="#menu">Ho fame <span aria-hidden="true">↓</span></a>
+</header>
+
+<main>
+  <div class="banco">
+    <section class="listone" id="menu" aria-labelledby="t-menu">
+      <div class="lastra">
+        <div class="riflesso" aria-hidden="true"><i></i></div>
+        <i class="vite v1"></i><i class="vite v2"></i><i class="vite v3"></i><i class="vite v4"></i>
+        <header class="testa">
+          <h2 id="t-menu">Il listone</h2>
+          <p>Tocca il <b>+</b> e la comanda si stampa da sola. Piatti e prezzi d’esempio.</p>
+        </header>
+        <div class="gruppi">
+          <section class="gruppo" aria-labelledby="g-rosse">
+            <h3 id="g-rosse">Rosse <small>il pomodoro sotto</small></h3>
+            <ul>
+            <li class="voce">
+              <h4>Margherita</h4><p>fior di latte, basilico, olio</p>
+              <span class="prezzo"><span class="nascosto">euro </span>7,00</span>
+              <button class="piu" type="button" data-id="margherita" data-nome="Margherita" data-prezzo="7" aria-label="Aggiungi Margherita, 7,00 euro"><span aria-hidden="true">+</span></button>
+            </li>
+            <li class="voce">
+              <h4>Marinara</h4><p>aglio, origano, niente formaggio</p>
+              <span class="prezzo"><span class="nascosto">euro </span>5,50</span>
+              <button class="piu" type="button" data-id="marinara" data-nome="Marinara" data-prezzo="5.5" aria-label="Aggiungi Marinara, 5,50 euro"><span aria-hidden="true">+</span></button>
+            </li>
+            <li class="voce">
+              <h4>Diavola</h4><p>salame piccante, e si sente</p>
+              <span class="prezzo"><span class="nascosto">euro </span>8,50</span>
+              <button class="piu" type="button" data-id="diavola" data-nome="Diavola" data-prezzo="8.5" aria-label="Aggiungi Diavola, 8,50 euro"><span aria-hidden="true">+</span></button>
+            </li>
+            <li class="voce">
+              <h4>Capricciosa</h4><p>carciofi, funghi, prosciutto, olive</p>
+              <span class="prezzo"><span class="nascosto">euro </span>9,50</span>
+              <button class="piu" type="button" data-id="capricciosa" data-nome="Capricciosa" data-prezzo="9.5" aria-label="Aggiungi Capricciosa, 9,50 euro"><span aria-hidden="true">+</span></button>
+            </li>
+            <li class="voce">
+              <h4>Napoli</h4><p>alici, capperi, origano</p>
+              <span class="prezzo"><span class="nascosto">euro </span>8,50</span>
+              <button class="piu" type="button" data-id="napoli" data-nome="Napoli" data-prezzo="8.5" aria-label="Aggiungi Napoli, 8,50 euro"><span aria-hidden="true">+</span></button>
+            </li>
+            </ul>
+          </section>
+          <section class="gruppo" aria-labelledby="g-bianche">
+            <h3 id="g-bianche">Bianche <small>il pomodoro no</small></h3>
+            <ul>
+            <li class="voce">
+              <h4>Quattro formaggi</h4><p>li abbiamo contati, sono quattro</p>
+              <span class="prezzo"><span class="nascosto">euro </span>9,00</span>
+              <button class="piu" type="button" data-id="quattro-formaggi" data-nome="Quattro formaggi" data-prezzo="9" aria-label="Aggiungi Quattro formaggi, 9,00 euro"><span aria-hidden="true">+</span></button>
+            </li>
+            <li class="voce">
+              <h4>Patate e rosmarino</h4><p>patate sottili come carta</p>
+              <span class="prezzo"><span class="nascosto">euro </span>8,00</span>
+              <button class="piu" type="button" data-id="patate" data-nome="Patate e rosmarino" data-prezzo="8" aria-label="Aggiungi Patate e rosmarino, 8,00 euro"><span aria-hidden="true">+</span></button>
+            </li>
+            <li class="voce">
+              <h4>Salsiccia e friarielli</h4><p>amara il giusto</p>
+              <span class="prezzo"><span class="nascosto">euro </span>9,50</span>
+              <button class="piu" type="button" data-id="salsiccia-friarielli" data-nome="Salsiccia e friarielli" data-prezzo="9.5" aria-label="Aggiungi Salsiccia e friarielli, 9,50 euro"><span aria-hidden="true">+</span></button>
+            </li>
+            <li class="voce">
+              <h4>Focaccia</h4><p>olio, sale grosso, basta</p>
+              <span class="prezzo"><span class="nascosto">euro </span>4,00</span>
+              <button class="piu" type="button" data-id="focaccia" data-nome="Focaccia" data-prezzo="4" aria-label="Aggiungi Focaccia, 4,00 euro"><span aria-hidden="true">+</span></button>
+            </li>
+            </ul>
+          </section>
+          <section class="gruppo" aria-labelledby="g-fritti">
+            <h3 id="g-fritti">Fritti <small>due minuti, sei morsi</small></h3>
+            <ul>
+            <li class="voce">
+              <h4>Supplì</h4><p>il filo di mozzarella è garantito</p>
+              <span class="prezzo"><span class="nascosto">euro </span>2,50</span>
+              <button class="piu" type="button" data-id="suppli" data-nome="Supplì" data-prezzo="2.5" aria-label="Aggiungi Supplì, 2,50 euro"><span aria-hidden="true">+</span></button>
+            </li>
+            <li class="voce">
+              <h4>Crocchè</h4><p>patate, provola, pepe</p>
+              <span class="prezzo"><span class="nascosto">euro </span>2,00</span>
+              <button class="piu" type="button" data-id="crocche" data-nome="Crocchè" data-prezzo="2" aria-label="Aggiungi Crocchè, 2,00 euro"><span aria-hidden="true">+</span></button>
+            </li>
+            <li class="voce">
+              <h4>Fiore di zucca</h4><p>con l’alice dentro</p>
+              <span class="prezzo"><span class="nascosto">euro </span>3,00</span>
+              <button class="piu" type="button" data-id="fiore" data-nome="Fiore di zucca" data-prezzo="3" aria-label="Aggiungi Fiore di zucca, 3,00 euro"><span aria-hidden="true">+</span></button>
+            </li>
+            <li class="voce">
+              <h4>Patatine</h4><p>tagliate stamattina</p>
+              <span class="prezzo"><span class="nascosto">euro </span>3,50</span>
+              <button class="piu" type="button" data-id="patatine" data-nome="Patatine" data-prezzo="3.5" aria-label="Aggiungi Patatine, 3,50 euro"><span aria-hidden="true">+</span></button>
+            </li>
+            </ul>
+          </section>
+          <section class="gruppo" aria-labelledby="g-bere">
+            <h3 id="g-bere">Da bere <small>perché scotta</small></h3>
+            <ul>
+            <li class="voce">
+              <h4>Birra piccola</h4><p>alla spina, gelata</p>
+              <span class="prezzo"><span class="nascosto">euro </span>3,00</span>
+              <button class="piu" type="button" data-id="birra" data-nome="Birra piccola" data-prezzo="3" aria-label="Aggiungi Birra piccola, 3,00 euro"><span aria-hidden="true">+</span></button>
+            </li>
+            <li class="voce">
+              <h4>Birra grande</h4><p>come sopra, di più</p>
+              <span class="prezzo"><span class="nascosto">euro </span>5,00</span>
+              <button class="piu" type="button" data-id="birra-grande" data-nome="Birra grande" data-prezzo="5" aria-label="Aggiungi Birra grande, 5,00 euro"><span aria-hidden="true">+</span></button>
+            </li>
+            <li class="voce">
+              <h4>Gazzosa</h4><p>col tappo che salta</p>
+              <span class="prezzo"><span class="nascosto">euro </span>2,50</span>
+              <button class="piu" type="button" data-id="gazzosa" data-nome="Gazzosa" data-prezzo="2.5" aria-label="Aggiungi Gazzosa, 2,50 euro"><span aria-hidden="true">+</span></button>
+            </li>
+            <li class="voce">
+              <h4>Acqua</h4><p>liscia o con le bolle</p>
+              <span class="prezzo"><span class="nascosto">euro </span>1,50</span>
+              <button class="piu" type="button" data-id="acqua" data-nome="Acqua" data-prezzo="1.5" aria-label="Aggiungi Acqua, 1,50 euro"><span aria-hidden="true">+</span></button>
+            </li>
+            </ul>
+          </section>
+        </div>
+      </div>
+      <section class="pale" aria-labelledby="t-pale">
+        <img src="media/pala-1200.webp" srcset="media/pala-640.webp 640w, media/pala-900.webp 900w, media/pala-1200.webp 1200w" sizes="(min-width: 640px) min(94vw, 900px), 100vw" width="1200" height="1500" loading="lazy" decoding="async" alt="Tre pale di pizza sul banco: margherita, patate e salsiccia, verdure grigliate">
+        <h3 id="t-pale">Dal banco,<br>al volo</h3>
+        <ul>
+            <li class="cartellino c1"><b>Margherita</b> <span class="prezzo"><span class="nascosto">euro </span>3,50</span> <span class="taglio">al trancio</span>
+              <button class="piu" type="button" data-id="pala-margherita" data-nome="Pala margherita" data-prezzo="3.5" aria-label="Aggiungi un trancio di margherita, 3,50 euro"><span aria-hidden="true">+</span></button></li>
+            <li class="cartellino c2"><b>Patate e salsiccia</b> <span class="prezzo"><span class="nascosto">euro </span>4,00</span> <span class="taglio">al trancio</span>
+              <button class="piu" type="button" data-id="pala-patate" data-nome="Pala patate e salsiccia" data-prezzo="4" aria-label="Aggiungi un trancio di patate e salsiccia, 4,00 euro"><span aria-hidden="true">+</span></button></li>
+            <li class="cartellino c3"><b>Ortolana</b> <span class="prezzo"><span class="nascosto">euro </span>4,00</span> <span class="taglio">al trancio</span>
+              <button class="piu" type="button" data-id="pala-ortolana" data-nome="Pala ortolana" data-prezzo="4" aria-label="Aggiungi un trancio di ortolana, 4,00 euro"><span aria-hidden="true">+</span></button></li>
+        </ul>
+      </section>
+    </section>
+
+    <section class="cassa" id="comanda" aria-labelledby="t-comanda">
+      <div class="piano">
+        <header class="incisa">
+          <h2 id="t-comanda">La comanda</h2>
+          <p>Prova pure: al forno non arriva niente.</p>
+        </header>
+        <noscript><p class="senza">Per stampare la comanda serve JavaScript. Il listone, però, si legge lo stesso.</p></noscript>
+        <div class="stampante" id="stampante">
+          <div class="foglio" id="foglio">
+            <div class="carta" id="carta" tabindex="0" role="group" aria-label="La tua comanda">
+              <p class="intesta"><b>OCCHIO CHE SCOTTA</b><span id="quando"></span></p>
+              <p class="vuota" id="vuota">Ancora bianca.<br>Tocca un + sul listone.</p>
+              <ul id="righe"></ul>
+              <p class="somma"><span>TOTALE</span><b id="totale">0,00</b></p>
+              <p class="come" id="come"></p>
+              <ol class="timbri" id="timbri" aria-hidden="true"></ol>
+            </div>
+            <div class="presa" id="presa" aria-hidden="true">↑ tira qui per strappare</div>
+          </div>
+          <div class="arrivo" id="arrivo" aria-hidden="true" hidden>
+            <img src="media/pizza-560.webp" width="560" height="560" alt="" loading="lazy" decoding="async"><b>Occhio<br>che scotta!</b>
+          </div>
+          <form class="macchina" id="macchina">
+            <div class="lama" aria-hidden="true"></div>
+            <fieldset class="tasti"><legend class="nascosto">Come la vuoi</legend>
+              <label><input type="radio" name="modo" value="ritiro" checked><span>La ritiro</span></label>
+              <label><input type="radio" name="modo" value="siedo"><span>Mi siedo</span></label>
+            </fieldset>
+            <div class="scelta">
+              <button type="button" id="meno" aria-label="Prima">−</button>
+              <div class="finestra" id="finestra" role="spinbutton" tabindex="0" aria-label="Ora del ritiro" aria-valuenow="0" aria-valuemin="0" aria-valuemax="0"><small id="etichetta">alle</small><b id="valore">--:--</b></div>
+              <button type="button" id="piu" aria-label="Dopo">+</button>
+            </div>
+            <button class="strappa" type="submit" id="strappa">Strappa la comanda</button>
+          </form>
+        </div>
+        <p class="esito" id="esito" role="status"></p>
+        <img class="pomodori" src="media/pomodorini-340.webp" width="340" height="340" alt="" loading="lazy" decoding="async">
+      </div>
+    </section>
+  </div>
+</main>
+
+<a class="striscia" id="striscia" href="#comanda" hidden><span id="ultima"></span><b id="parziale"></b><i>Comanda ›</i></a>
+
+<footer class="piede">
+  <img class="sfondo" src="media/margherita-1200.webp" srcset="media/margherita-640.webp 640w, media/margherita-1200.webp 1200w" sizes="(min-width: 760px) 52vw, 100vw" width="1200" height="1500" loading="lazy" decoding="async" alt="Una margherita napoletana dal cornicione alto, su un tagliere di legno">
+  <div class="parole">
+    <h2>Fredda non la serviamo.</h2>
+    <p class="forno" id="forno">Forno acceso tutti i giorni, dalle 11 alle 2 di notte.</p>
+    <dl>
+      <div><dt>Dove</dt><dd>Via che non c’è,&nbsp;9.<br>Segui l’odore.</dd></div>
+      <div><dt>Quando</dt><dd>Tutti i giorni,<br>11:00 – 2:00</dd></div>
+      <div><dt>Regole</dt><dd>Il bordo si&nbsp;mangia.<br>Le mani si&nbsp;usano.</dd></div>
+    </dl>
+    <a class="tasto-smalto" href="#menu">Ne voglio un’altra</a>
+    <p class="nota">Locale, piatti e prezzi sono inventati: è un sito d’esempio di SiteLogic.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Un Dito di Rosso · enoteca e bottega</title>
+<meta name="description" content="Enoteca e bottega: un dito, due dita o la bottiglia. Dicci che cosa hai nel piatto e al vino pensiamo noi.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1a13">
+<link rel="icon" href="../../media/icona.svg" type="image/svg+xml">
+<link rel="preload" href="../../caratteri/im-fell-double-pica.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className = 'viva buio';</script>
+<link rel="stylesheet" href="../comune/esempio.css">
+<link rel="stylesheet" href="stile.css">
+<script type="module" src="gesto.js"></script>
+</head>
+<body>
+<aside class="esempio" aria-label="Sito d'esempio di SiteLogic">
+  <a href="../../#tavola"><span class="corto">‹ SiteLogic</span><span class="lungo">‹ Torna a SiteLogic</span></a>
+  <p><b>Stile d'esempio</b><span class="lungo"> · Un Dito di Rosso non esiste, l'abbiamo inventato noi</span></p>
+  <a href="../../?stile=dito-di-rosso#contatto"><span class="corto">Lo voglio così ›</span><span class="lungo">Voglio un sito così ›</span></a>
+</aside>
+
+<header class="apertura">
+  <div class="scena">
+    <img class="scaffale vetrina-apre" src="media/scaffale-900.webp" srcset="media/scaffale-900.webp 900w, media/scaffale-1800.webp 1800w" sizes="max(100vw, 130svh)" width="1800" height="1200" fetchpriority="high" alt="La cantina dell'enoteca: scaffali di legno pieni di bottiglie, in penombra">
+    <div class="falda" aria-hidden="true"></div>
+    <div class="notte" aria-hidden="true"></div>
+    <div class="dietro"><h1 class="nome"><span class="riga">Un Dito</span> <span class="riga">di Rosso</span></h1></div>
+    <img class="banco" src="media/banco.webp" width="600" height="896" alt="" aria-hidden="true">
+    <div class="alone" aria-hidden="true"></div>
+    <button class="catenella" type="button" aria-pressed="false" data-lampada>
+      <span class="solo-voce">Tira la catenella della lampada</span>
+      <span class="filo" aria-hidden="true"><span class="palline"></span><span class="pomo"></span></span>
+      <span class="talloncino" aria-hidden="true"><svg viewBox="0 0 40 34"><path d="M2 3C14 6 22 14 37 21"/></svg><i>Tirami</i></span>
+    </button>
+  </div>
+  <div class="sul-banco">
+    <p class="domanda">Quanto te ne verso?</p>
+    <p class="insegna">Enoteca e bottega. Si apre alle cinque, si chiude quando finisce il discorso.</p>
+    <a class="bollo" href="#carta">Scegli il vino</a>
+  </div>
+</header>
+
+<main>
+<section class="carta" id="carta" aria-labelledby="titolo-carta">
+  <div class="fondale" aria-hidden="true"></div>
+  <div class="piatto">
+    <h2 id="titolo-carta">Che cosa hai nel piatto?</h2>
+    <div class="piatti" role="radiogroup" aria-labelledby="titolo-carta">
+      <label><input type="radio" name="piatto" value="carne"><span>carne</span></label>
+      <label><input type="radio" name="piatto" value="pesce"><span>pesce</span></label>
+      <label><input type="radio" name="piatto" value="formaggi"><span>formaggi</span></label>
+      <label><input type="radio" name="piatto" value="niente"><span>niente</span></label>
+    </div>
+    <p class="consiglio" id="consiglio" aria-live="polite">Diccelo, e le bottiglie giuste fanno un passo avanti.</p>
+  </div>
+
+  <div class="mensola" role="radiogroup" aria-label="Le sei bottiglie aperte">
+    <label class="bottiglia" data-n="1"><input type="radio" name="bottiglia" value="1" checked><span class="vetro"><img src="media/bottiglia-1.webp" width="300" height="1100" loading="lazy" decoding="async" alt="Bottiglia di Passo Lento, rosso scuro, con una lumaca sull'etichetta"></span><span class="cartello"><b>1</b><i>Passo Lento</i></span></label>
+    <label class="bottiglia" data-n="2"><input type="radio" name="bottiglia" value="2"><span class="vetro"><img src="media/bottiglia-2.webp" width="300" height="1100" loading="lazy" decoding="async" alt="Bottiglia di Terra di Nessuno, rosso di collina, con le colline sull'etichetta"></span><span class="cartello"><b>2</b><i>Terra di Nessuno</i></span></label>
+    <label class="bottiglia" data-n="3"><input type="radio" name="bottiglia" value="3"><span class="vetro"><img src="media/bottiglia-3.webp" width="300" height="1100" loading="lazy" decoding="async" alt="Bottiglia di Vento di Sotto, bianco, con le onde sull'etichetta"></span><span class="cartello"><b>3</b><i>Vento di Sotto</i></span></label>
+    <label class="bottiglia" data-n="4"><input type="radio" name="bottiglia" value="4"><span class="vetro"><img src="media/bottiglia-4.webp" width="300" height="1100" loading="lazy" decoding="async" alt="Bottiglia di Rosa di Maggio, rosato, con un fiore sull'etichetta"></span><span class="cartello"><b>4</b><i>Rosa di Maggio</i></span></label>
+    <label class="bottiglia" data-n="5"><input type="radio" name="bottiglia" value="5"><span class="vetro"><img src="media/bottiglia-5.webp" width="300" height="1100" loading="lazy" decoding="async" alt="Bottiglia di Fondo Chiaro, frizzante, con le bollicine sull'etichetta"></span><span class="cartello"><b>5</b><i>Fondo Chiaro</i></span></label>
+    <label class="bottiglia" data-n="6"><input type="radio" name="bottiglia" value="6"><span class="vetro"><img src="media/bottiglia-6.webp" width="300" height="1100" loading="lazy" decoding="async" alt="Mezza bottiglia di Miele Amaro, passito, con tre celle d'alveare sull'etichetta"></span><span class="cartello"><b>6</b><i>Miele Amaro</i></span></label>
+  </div>
+  <div class="bancone" aria-hidden="true"></div>
+
+  <div class="foglio carta-vergata">
+    <p class="testatina"><span>Partita N. <b id="partita">1</b></span><span id="uva">Sangiovese, 2021</span></p>
+    <h3 id="nome-vino">Passo Lento</h3>
+    <p class="nota-vino" id="nota-vino">Sta zitto dieci minuti, poi racconta tutto. Amarena, cuoio, un camino spento ieri.</p>
+    <div class="tavola">
+      <div class="calice" aria-hidden="true">
+        <span class="ombra"></span><span class="riflesso"></span>
+        <canvas width="688" height="1024"></canvas>
+        <img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E" data-src="media/calice-vuoto.webp" width="560" height="834" loading="lazy" decoding="async" alt=""><noscript><img src="media/calice-vuoto.webp" width="560" height="834" loading="lazy" decoding="async" alt=""></noscript>
+      </div>
+      <svg class="richiami" aria-hidden="true"><path/><path/><path/></svg>
+      <div class="dosi" role="radiogroup" aria-label="Quanto te ne verso?">
+        <label><input type="radio" name="dose" value="2"><span class="dose"><b>la bottiglia</b><small id="misura-bottiglia">sei calici, se siete onesti</small></span><span class="prezzo" data-prezzo="2">€ 32</span></label>
+        <label><input type="radio" name="dose" value="1"><span class="dose"><b>due dita</b><small>per fare sul serio</small></span><span class="prezzo" data-prezzo="1">€ 9</span></label>
+        <label><input type="radio" name="dose" value="0" checked><span class="dose"><b>un dito</b><small>per capirsi</small></span><span class="prezzo" data-prezzo="0">€ 5</span></label>
+      </div>
+    </div>
+    <p class="conto"><output id="conto" for="">Un dito di Passo Lento: <b>€ 5</b></output> <a href="#da-parte">Mettine via una bottiglia</a></p>
+  </div>
+</section>
+
+<section class="catalogo" aria-labelledby="titolo-bottega">
+  <div class="libro">
+    <figure class="pagina sinistra carta-vergata">
+      <div class="stampa"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E" data-src="media/tagliere-640.webp" data-srcset="media/tagliere-640.webp 640w, media/tagliere-1200.webp 1200w" sizes="(min-width: 900px) 520px, 88vw" width="1200" height="1600" loading="lazy" decoding="async" alt="Un tagliere di legno con salame, crudo, formaggio a fette, olive e pane, in luce di finestra"><noscript><img src="media/tagliere-640.webp" srcset="media/tagliere-640.webp 640w, media/tagliere-1200.webp 1200w" sizes="(min-width: 900px) 520px, 88vw" width="1200" height="1600" loading="lazy" decoding="async" alt="Un tagliere di legno con salame, crudo, formaggio a fette, olive e pane, in luce di finestra"></noscript></div>
+      <figcaption><span>Tav. II</span><i>Il tagliere, prima che arrivaste voi.</i></figcaption>
+      <p class="folio">12</p>
+    </figure>
+    <div class="pagina destra carta-vergata">
+      <h2 id="titolo-bottega">Tre cose della bottega</h2>
+      <p class="capolettera">Si mangiano qui, sul bancone, oppure si portano via incartate. Il coltello lo teniamo noi.</p>
+      <dl class="listino">
+        <div><dt>Salame della domenica</dt><dd class="p">€ 4,50 <small>l'etto</small></dd><dd>A fetta grossa. Quella sottile è per gli ospiti che non tornano.</dd></div>
+        <div><dt>Pecorino di fossa</dt><dd class="p">€ 5 <small>l'etto</small></dd><dd>Tre mesi sotto terra. Esce più saggio di prima.</dd></div>
+        <div><dt>Miele di castagno</dt><dd class="p">€ 9 <small>il vaso</small></dd><dd>Scuro e un po' amaro. Va sul pecorino, non nel tè.</dd></div>
+      </dl>
+      <table class="vini" id="vini">
+        <caption>La carta dei vini</caption>
+        <thead><tr><th scope="col"><span class="solo-voce">Vino</span></th><th scope="col">un dito</th><th scope="col">due dita</th><th scope="col">bottiglia</th></tr></thead>
+        <tbody>
+          <tr data-uva="Sangiovese, 2021" data-tinta="rosso" data-nota="Sta zitto dieci minuti, poi racconta tutto. Amarena, cuoio, un camino spento ieri."><th scope="row"><b>Passo Lento</b> <i>rosso scuro</i></th><td>5</td><td>9</td><td>32</td></tr>
+          <tr data-uva="Montepulciano, 2022" data-tinta="collina" data-nota="Nasce sul confine tra due vigne che litigano. Prugna, pepe, terra dopo la pioggia."><th scope="row"><b>Terra di Nessuno</b> <i>rosso di collina</i></th><td>4</td><td>7</td><td>24</td></tr>
+          <tr data-uva="Vermentino, 2024" data-tinta="bianco" data-nota="Sa di finestra aperta. Limone, sale, sasso bagnato, e poi ancora sale."><th scope="row"><b>Vento di Sotto</b> <i>bianco</i></th><td>4</td><td>7</td><td>22</td></tr>
+          <tr data-uva="Cerasuolo, 2024" data-tinta="rosato" data-nota="Sembra uno scherzo e invece no. Ciliegia, melograno, una mezza risata alla fine."><th scope="row"><b>Rosa di Maggio</b> <i>rosato</i></th><td>4</td><td>7</td><td>21</td></tr>
+          <tr data-uva="Frizzante col fondo" data-tinta="frizzante" data-nota="Torbido per scelta: il fondo si gira, non si butta. Pane, mela, solletico."><th scope="row"><b>Fondo Chiaro</b> <i>frizzante</i></th><td>3</td><td>6</td><td>18</td></tr>
+          <tr data-uva="Passito, 2019" data-tinta="passito" data-nota="Dolce davanti e amaro dietro, come certe zie. Fico secco, miele, buccia d'arancia."><th scope="row"><b>Miele Amaro</b> <i>passito, mezza bottiglia</i></th><td>6</td><td>11</td><td>29</td></tr>
+        </tbody>
+      </table>
+      <p class="avviso">Piatti e prezzi d'esempio, in euro.</p>
+      <p class="folio">13</p>
+    </div>
+  </div>
+</section>
+
+<section class="parte" id="da-parte" aria-labelledby="titolo-parte">
+  <div class="posa">
+    <div class="primo-piano">
+      <img id="bottiglia-grande" src="media/bottiglia-1.webp" width="300" height="1100" loading="lazy" decoding="async" alt="Bottiglia di Passo Lento">
+      <div class="cartellino" aria-hidden="true">
+        <svg class="spago" viewBox="0 0 160 120"><path class="s1" d="M9 6Q34 19 61 6M9 13Q34 27 61 13M54 14C72 44 116 60 125 128M46 19C58 62 112 80 125 128"/><path class="s2" d="M9 6Q34 19 61 6M9 13Q34 27 61 13M54 14C72 44 116 60 125 128M46 19C58 62 112 80 125 128"/></svg>
+        <div class="cartoncino carta-vergata">
+          <span class="occhiello"></span>
+          <p class="tenere">Tenere da parte per</p>
+          <p class="chi" id="chi">chi?</p>
+          <p class="quando" id="quando">passa quando?</p>
+          <p class="cosa"><span id="cosa">Passo Lento</span><span id="cosa-prezzo">€ 32</span></p>
+          <span class="timbro">Da parte</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <form class="registro" id="registro" novalidate>
+    <h2 id="titolo-parte">Mettila da parte</h2>
+    <p class="spiega">Scrivi il nome, noi lo leghiamo al collo della bottiglia. Nessun altro la tocca.</p>
+    <noscript><p class="senza">Per provare la prenotazione serve JavaScript acceso nel browser.</p></noscript>
+    <div class="quale">
+      <button type="button" data-passo="-1" aria-label="Bottiglia precedente">‹</button>
+      <p aria-live="polite"><small>Una bottiglia di</small><b id="quale">Passo Lento</b></p>
+      <button type="button" data-passo="1" aria-label="Bottiglia successiva">›</button>
+    </div>
+    <div class="campo"><label for="nome">A nome di</label><input id="nome" name="nome" type="text" maxlength="22" autocomplete="given-name" aria-describedby="sbaglio-nome"><p class="sbaglio" id="sbaglio-nome"></p></div>
+    <fieldset aria-describedby="sbaglio-giorno"><legend>Passo a prenderla</legend><div class="scelte" id="giorni"></div><p class="sbaglio" id="sbaglio-giorno"></p></fieldset>
+    <fieldset><legend>Verso le</legend><div class="scelte" id="ore"></div></fieldset>
+    <div class="fine"><button class="bollo" type="submit">Lega il cartellino</button><button class="ricomincia" type="reset" hidden>Slegalo e ricomincia</button></div>
+    <p class="esito" id="esito" role="status"></p>
+  </form>
+</section>
+</main>
+
+<footer class="piede">
+  <div class="dove"><h2>Dove siamo</h2><p>Via che non c'è, 9<br>sotto la lampada accesa</p></div>
+  <div class="orari"><h2>Quando</h2><p>Dal martedì alla domenica, dalle 17 a mezzanotte.<br>Il lunedì si spolvera.</p><p class="stasera" id="stasera"></p></div>
+  <div class="guida"><h2>Se guidi</h2><p>La bottiglia la porti a casa e la apri lì. Qui l'acqua la offriamo noi. Ai minorenni, solo quella.</p></div>
+  <div class="ultimo"><button class="catenella" type="button" aria-pressed="false" data-spegni><span class="filo" aria-hidden="true"><span class="palline"></span><span class="pomo"></span></span><span class="solo-voce">Spegni la luce</span></button><p id="ultimo">L'ultimo spegne la luce.</p></div>
+</footer>
+</body>
+</html>
