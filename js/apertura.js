@@ -1,4 +1,4 @@
-/* L'apertura: sullo schermo del telefono girano i sei siti nostri. Lo schermo è un elemento di 390x844 posato in prospettiva esatta sopra
+/* L'apertura: sullo schermo del telefono girano i cinque siti nostri. Lo schermo è un elemento di 390x844 posato in prospettiva esatta sopra
    la foto e i fotogrammi del film, con le stesse formule della scena (scene/scena_film.py). Si carica in linea, subito dopo .quadro. */
 (() => {
   const sez = document.querySelector('[data-film]'), quadro = sez?.querySelector('.quadro'); if (!quadro) return;
@@ -6,7 +6,6 @@
     ['nove-sedie', 'Nove Sedie', 'Ristorante, inventato da noi'],
     ['tre-ore-dopo', 'Bagno Tre Ore Dopo', 'Stabilimento balneare, inventato da noi'],
     ['occhio-che-scotta', 'Occhio che Scotta', 'Pizzeria, inventata da noi'],
-    ['ultima-rampa', 'Ultima Rampa', 'Terrazza, inventata da noi'],
     ['dito-di-rosso', 'Un Dito di Rosso', 'Enoteca, inventata da noi'],
     ['cugina-iole', 'Cugina Iole', 'Trattoria, inventata da noi']];
   const N = SITI.length, DURATA = 5000, CHIAVE = 'sitelogic.apertura';
