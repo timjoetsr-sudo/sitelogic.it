@@ -1,0 +1,86 @@
+/* Chilo e Due: nero da banco, carta da macellaio, un rosso solo. */
+@font-face { font-family: 'Gotico'; src: url('../../caratteri/league-gothic.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Literata'; src: url('../../caratteri/literata.woff2') format('woff2'); font-weight: 200 900; font-display: swap; }
+:root { --nero: #000; --carta: #f0ebe0; --grigio: #9b958a; --rosso: #e0362c; --lato: clamp(18px, 5vw, 80px); }
+* { box-sizing: border-box; }
+html { background: var(--nero); -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { margin: 0; color: var(--carta); font: 400 18px/1.5 'Literata', Georgia, serif; }
+h1, h2, h3, p, ol, ul, fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+h1, h2, h3 { font-family: 'Gotico', Impact, sans-serif; font-weight: 400; text-transform: uppercase; }
+h2 { font-size: clamp(56px, 9vw, 140px); line-height: .9; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid var(--rosso); outline-offset: 3px; }
+.tasto { display: inline-flex; align-items: center; min-height: 54px; padding: 4px 34px 0; border: 0; background: var(--carta); color: var(--nero); font: 400 28px 'Gotico', Impact, sans-serif; letter-spacing: .02em; text-transform: uppercase; text-decoration: none; cursor: pointer; }
+.tasto:hover { background: var(--rosso); color: #fff; }
+
+.apertura { position: relative; isolation: isolate; min-height: calc(100svh - var(--esempio)); display: flex; align-items: center; padding: 40px var(--lato); overflow: hidden; }
+.fondo, .fondo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; z-index: -2; }
+.apertura::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #000 8%, rgba(0,0,0,.55) 38%, transparent 62%), linear-gradient(transparent 80%, #000); }
+h1 { font-size: clamp(110px, 20vw, 320px); line-height: .8; }
+h1 span { display: block; } h1 span:last-child { color: var(--rosso); }
+.scritta p { max-width: 24ch; margin: 22px 0 28px; font-size: clamp(18px, 1.8vw, 24px); }
+@media (max-aspect-ratio: 1/1) { .apertura { align-items: flex-start; } .fondo img { object-position: 50% 100%; } .apertura::after { background: linear-gradient(#000 4%, rgba(0,0,0,.45) 44%, transparent 60%, transparent 85%, #000); } h1 { font-size: clamp(100px, 33vw, 250px); } }
+
+.banco { padding: clamp(70px, 12vh, 140px) var(--lato); }
+.tagli { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1.6vw, 24px); margin-top: 36px; }
+.tagli label { position: relative; display: block; cursor: pointer; border-bottom: 4px solid transparent; padding-bottom: 10px; transition: border-color .2s; }
+.tagli input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.tagli img { width: 100%; height: auto; opacity: .45; transition: opacity .25s, scale .4s; pointer-events: none; }
+.tagli label:hover img { opacity: .8; }
+.tagli input:checked ~ img { opacity: 1; scale: 1.04; }
+.tagli label:has(:checked) { border-color: var(--rosso); }
+.tagli label:has(:focus-visible) { outline: 3px solid var(--rosso); }
+.tagli span { display: block; margin-top: 8px; font: 400 clamp(26px, 3.2vw, 46px)/1 'Gotico', Impact, sans-serif; text-transform: uppercase; }
+.tagli small { color: var(--grigio); font-size: 15px; }
+@media (max-width: 720px) { .tagli { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; } }
+
+.bilancia { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 100px); align-items: center; margin-top: 56px; padding: clamp(24px, 4vw, 60px); background: var(--carta); color: #17130f; }
+@media (max-width: 860px) { .bilancia { grid-template-columns: minmax(0, 1fr); } }
+.quadrante svg { display: block; width: 100%; max-width: 520px; margin: 0 auto; }
+.arco { fill: none; stroke: #17130f; stroke-width: 3; }
+.tacche line { stroke: #17130f; stroke-width: 2; } .tacche text { fill: #17130f; font: 16px 'Gotico', Impact, sans-serif; text-anchor: middle; }
+.ago { stroke: var(--rosso); stroke-width: 4; stroke-linecap: round; transform-origin: 150px 160px; transition: transform .5s cubic-bezier(.2, 1.6, .4, 1); }
+@media (prefers-reduced-motion: reduce) { .ago { transition: none; } }
+.quadrante circle { fill: #17130f; }
+.chili { text-align: center; font: 400 clamp(60px, 8vw, 118px)/1 'Gotico', Impact, sans-serif; margin-top: 8px; font-variant-numeric: tabular-nums; }
+.peso, legend { display: block; font-weight: 700; font-size: 16px; }
+input[type=range] { width: 100%; height: 44px; accent-color: var(--rosso); }
+.persone { color: #5c554a; font-size: 16px; min-height: 1.5em; }
+fieldset { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+legend { float: left; width: 100%; margin-bottom: 8px; }
+fieldset label { position: relative; }
+fieldset input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+fieldset span { display: flex; align-items: center; min-height: 44px; padding: 0 16px; border: 2px solid #17130f; }
+fieldset input:checked + span { background: #17130f; color: var(--carta); }
+fieldset input:focus-visible + span { outline: 3px solid var(--rosso); outline-offset: 2px; }
+.nota { min-height: 3em; margin-top: 14px; font-size: 16px; }
+.conto { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin: 8px 0 18px; border-top: 2px dashed #17130f; padding-top: 12px; font: 400 40px/1 'Gotico', Impact, sans-serif; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.conto b { font-weight: 400; font-size: 64px; color: #b4211a; }
+.bilancia .tasto { background: #17130f; color: var(--carta); } .bilancia .tasto:hover { background: #b4211a; }
+.esito { min-height: 1.5em; margin-top: 12px; font-weight: 700; font-size: 16px; }
+.avviso { margin-top: 16px; color: var(--grigio); font-size: 14px; }
+
+.fuoco .largo { width: 100%; height: min(70vh, 56vw); object-fit: cover; }
+.tre { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 6vw, 100px); align-items: center; padding: clamp(60px, 10vh, 120px) var(--lato); }
+.tre > img { width: 100%; height: auto; }
+@media (max-width: 760px) { .tre { grid-template-columns: minmax(0, 1fr); } .tre > img { max-width: 420px; margin: 0 auto; } }
+ol { margin-top: 30px; list-style: none; counter-reset: n; }
+ol li { counter-increment: n; position: relative; padding: 16px 0 16px 58px; border-top: 1px solid #2a2621; }
+ol li::before { content: counter(n); position: absolute; left: 0; top: 8px; font: 400 52px 'Gotico', Impact, sans-serif; color: var(--rosso); }
+h3 { margin-top: 44px; font-size: 40px; }
+ul { list-style: none; } ul li { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dotted #3a352e; } ul b { font-weight: 600; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; padding: 40px var(--lato) 64px; border-top: 1px solid #2a2621; color: var(--grigio); font-size: 15px; }
+footer b { color: var(--carta); font: 400 36px 'Gotico', Impact, sans-serif; text-transform: uppercase; }
+
+.tasti { display: flex; flex-wrap: wrap; gap: 14px; }
+.tasto.vuoto { background: transparent; color: var(--carta); box-shadow: inset 0 0 0 2px var(--carta); }
+.carta, .prenota { padding: clamp(70px, 12vh, 130px) var(--lato); }
+.colonne { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px clamp(28px, 5vw, 80px); margin-top: 16px; }
+.colonne h3 { color: var(--rosso); }
+.prenota { background: var(--carta); color: #17130f; }
+.prenota form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px; margin-top: 34px; }
+.prenota label { flex: 1 1 160px; font-weight: 700; font-size: 16px; }
+.prenota input, .prenota select { display: block; width: 100%; min-height: 52px; margin-top: 6px; padding: 0 10px; border: 2px solid #17130f; border-radius: 0; background: transparent; color: #17130f; font: 400 18px 'Literata', Georgia, serif; }
+.prenota .tasto { background: #17130f; color: var(--carta); } .prenota .tasto:hover { background: #b4211a; }
+.prenota .esito { flex: 1 0 100%; }

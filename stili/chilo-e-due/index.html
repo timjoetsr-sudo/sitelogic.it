@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chilo e Due · bisteccheria</title>
+<meta name="description" content="Bisteccheria: scegli il taglio, decidi il peso, al resto pensa la brace.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../media/icona.svg" type="image/svg+xml">
+<link rel="preload" href="../../caratteri/league-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className = 'viva buio js';</script>
+<link rel="stylesheet" href="../comune/esempio.css">
+<link rel="stylesheet" href="stile.css">
+<script type="module" src="gesto.js"></script>
+</head>
+<body>
+<aside class="esempio" aria-label="Sito d'esempio di SiteLogic">
+  <a href="../../#tavola"><span class="corto">‹ SiteLogic</span><span class="lungo">‹ Torna a SiteLogic</span></a>
+  <p><b>Stile d'esempio</b><span class="lungo"> · Chilo e Due non esiste, l'abbiamo inventato noi</span></p>
+  <a href="../../?stile=chilo-e-due#contatto"><span class="corto">Lo voglio così ›</span><span class="lungo">Voglio un sito così ›</span></a>
+</aside>
+
+<header class="apertura">
+  <picture class="fondo"><source media="(max-aspect-ratio:1/1)" srcset="media/osso-alto.webp"><img src="media/osso-1920.webp" srcset="media/osso-1100.webp 1100w, media/osso-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Una bistecca con l'osso, tagliata, fuma sul ferro nero" fetchpriority="high"></picture>
+  <div class="scritta">
+    <h1><span>Chilo</span> <span>e Due</span></h1>
+    <p>Bisteccheria. La carne prima si pesa, poi si cuoce.</p>
+    <div class="tasti"><a class="tasto" href="#banco">Pesa la tua</a><a class="tasto vuoto" href="#prenota">Prenota</a></div>
+  </div>
+</header>
+
+<main>
+<section class="banco" id="banco" aria-labelledby="t-banco">
+  <h2 id="t-banco">Scegli il taglio</h2>
+  <div class="tagli" role="radiogroup" aria-labelledby="t-banco">
+    <label><input type="radio" name="taglio" value="Fiorentina" data-kg="55" data-nota="Con il filetto da una parte e il controfiletto dall'altra." checked><img src="media/fiorentina.webp" width="700" height="875" loading="lazy" alt=""><span>Fiorentina</span><small>€ 55 al chilo</small></label>
+    <label><input type="radio" name="taglio" value="Costata" data-kg="48" data-nota="Un osso solo, tanto grasso buono, poche chiacchiere."><img src="media/costata.webp" width="700" height="875" loading="lazy" alt=""><span>Costata</span><small>€ 48 al chilo</small></label>
+    <label><input type="radio" name="taglio" value="Scamone" data-kg="36" data-nota="Magro e saporito, con la sua calotta di grasso."><img src="media/scamone.webp" width="700" height="875" loading="lazy" alt=""><span>Scamone</span><small>€ 36 al chilo</small></label>
+    <label><input type="radio" name="taglio" value="Bavetta" data-kg="30" data-nota="Fibra lunga: la tagliamo di traverso, sul tagliere."><img src="media/bavetta.webp" width="700" height="875" loading="lazy" alt=""><span>Bavetta</span><small>€ 30 al chilo</small></label>
+  </div>
+
+  <div class="bilancia">
+    <div class="quadrante">
+      <svg viewBox="0 0 300 180" aria-hidden="true"><path class="arco" d="M20 160A130 130 0 0 1 280 160"/><g class="tacche"></g><line class="ago" x1="150" y1="160" x2="150" y2="46"/><circle cx="150" cy="160" r="11"/></svg>
+      <p class="chili"><output id="chili">1,20</output> kg</p>
+    </div>
+    <div class="comandi">
+      <label class="peso" for="peso">Quanto pesa</label>
+      <input id="peso" type="range" min="0.5" max="2" step="0.05" value="1.2">
+      <p class="persone" id="persone"></p>
+      <fieldset><legend>Cottura</legend>
+        <label><input type="radio" name="cottura" value="al sangue" checked><span>Al sangue</span></label>
+        <label><input type="radio" name="cottura" value="media"><span>Media</span></label>
+        <label><input type="radio" name="cottura" value="ben cotta"><span>Ben cotta</span></label>
+      </fieldset>
+      <p class="nota" id="nota" aria-live="polite"></p>
+      <p class="conto"><span id="cosa">Fiorentina</span><b id="prezzo">€ 66</b></p>
+      <button class="tasto" type="button" id="metti">Mettila da parte</button>
+      <p class="esito" id="esito" role="status"></p>
+    </div>
+  </div>
+  <p class="avviso">Tagli, pesi e prezzi d'esempio, in euro.</p>
+</section>
+
+<section class="carta" aria-labelledby="t-carta">
+  <h2 id="t-carta">Prima e dopo</h2>
+  <div class="colonne">
+    <div><h3>Per cominciare</h3><ul><li>Battuta al coltello <b>€ 12</b></li><li>Crostini neri <b>€ 8</b></li><li>Salumi del banco <b>€ 14</b></li></ul></div>
+    <div><h3>Primi</h3><ul><li>Pici al ragù <b>€ 12</b></li><li>Ribollita <b>€ 10</b></li><li>Tortelli burro e salvia <b>€ 13</b></li></ul></div>
+    <div><h3>Per finire</h3><ul><li>Cantucci e vin santo <b>€ 6</b></li><li>Torta della nonna <b>€ 6</b></li><li>Pecorino e miele <b>€ 8</b></li></ul></div>
+  </div>
+  <p class="avviso">Piatti e prezzi d'esempio, in euro.</p>
+</section>
+
+<section class="fuoco" aria-labelledby="t-fuoco">
+  <img class="largo" src="media/banco-1600.webp" srcset="media/banco-900.webp 900w, media/banco-1600.webp 1600w" sizes="100vw" width="1600" height="900" loading="lazy" alt="Il banco con la bilancia, il ceppo e la cella con la carne appesa">
+  <div class="tre">
+    <img src="media/brace.webp" width="900" height="1600" loading="lazy" alt="La bistecca sulla griglia, sopra la brace viva">
+    <div>
+      <h2 id="t-fuoco">Poi ci pensa la brace</h2>
+      <ol>
+        <li><b>Frollata.</b> Sta in cella il tempo che serve, a vista.</li>
+        <li><b>Pesata.</b> Davanti a te, prima di cuocerla.</li>
+        <li><b>Cotta.</b> Legna, ferro e basta. Arriva già tagliata.</li>
+      </ol>
+      <h3>Accanto</h3>
+      <ul><li>Patate al forno <b>€ 6</b></li><li>Fagioli all'olio <b>€ 6</b></li><li>Insalata di campo <b>€ 5</b></li><li>Rosso della casa, il litro <b>€ 14</b></li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="prenota" id="prenota" aria-labelledby="t-prenota">
+  <h2 id="t-prenota">Tieniti un tavolo</h2>
+  <form id="modulo" novalidate>
+    <label>A nome di<input type="text" name="nome" maxlength="30" autocomplete="given-name"></label>
+    <label>Giorno<input type="date" name="giorno"></label>
+    <label>Ora<select name="ora"><option>19:30</option><option selected>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option></select></label>
+    <label>Persone<select name="persone"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option></select></label>
+    <button class="tasto" type="submit">Prenota</button>
+    <p class="esito" id="risposta" role="status"></p>
+  </form>
+</section>
+</main>
+
+<footer>
+  <p><b>Chilo e Due</b><br>Via che non c'è, 12</p>
+  <p>Dal martedì alla domenica, a cena. Sabato e domenica anche a pranzo.<br>Il locale è inventato: niente viene prenotato.</p>
+</footer>
+</body>
+</html>
